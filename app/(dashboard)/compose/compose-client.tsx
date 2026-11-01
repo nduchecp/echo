@@ -116,46 +116,31 @@ export function ComposeClient({ connectedAccounts, editPost }: ComposeClientProp
   };
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-12">
-      {/* Breadcrumb & Navigation */}
-      <div className="flex items-center justify-between text-xs font-semibold text-zinc-500">
-        <div className="flex items-center gap-2">
-          <Link href="/dashboard" className="hover:text-zinc-900 flex items-center gap-1 transition-colors">
-            <ArrowLeft className="h-3 w-3" />
-            <span>Dashboard</span>
-          </Link>
-          <span>/</span>
-          <Link href="/calendar" className="hover:text-zinc-900 transition-colors">
-            Calendar
-          </Link>
-          <span>/</span>
-          <Link href="/accounts" className="hover:text-zinc-900 transition-colors">
-            Accounts ({connectedAccounts.length})
-          </Link>
-        </div>
-      </div>
-
       {/* Header */}
       <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-purple-300 flex items-center gap-2">
-            <PenSquare className="h-8 w-8 text-violet-500" />
-            {isEditing ? "Edit Post" : "Compose Post"}
-          </h2>
-          <p className="text-zinc-500 dark:text-zinc-400 mt-1 text-sm">
-            {isEditing
-              ? "Update your post content, schedule, or platforms."
-              : "Create and schedule content across all your connected platforms."}
-          </p>
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 border border-purple-100 dark:bg-purple-950/40 dark:border-purple-800/60 dark:text-purple-300 flex items-center justify-center shrink-0">
+            <PenSquare className="h-5 w-5" />
+          </div>
+          <div>
+            <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-purple-300">
+              {isEditing ? "Edit Post" : "Compose Post"}
+            </h2>
+            <p className="text-zinc-500 dark:text-zinc-400 mt-0.5 text-sm">
+              {isEditing
+                ? "Update your post content, schedule, or platforms."
+                : "Create and schedule content across all your connected platforms."}
+            </p>
+          </div>
         </div>
         <Button
           type="button"
           variant="outline"
           size="sm"
           onClick={() => setShowPreview((v) => !v)}
-          className="text-xs font-semibold gap-2 hidden md:flex"
+          className="text-xs font-semibold gap-2 hidden md:flex border-zinc-200 dark:border-zinc-700"
         >
-          <Eye className="h-3.5 w-3.5" />
+          <Eye className="h-3.5 w-3.5 text-zinc-500" />
           {showPreview ? "Hide Preview" : "Show Preview"}
         </Button>
       </div>

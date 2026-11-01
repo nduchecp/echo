@@ -3386,40 +3386,106 @@ body {
       }
     </script>
     ` : `
-    <!-- Compose Post Route -->
+    <!-- Compose Post Route matching Screenshot -->
     <div class="screen-header">
       <div class="screen-header-left">
-        <div>
-          <h2 class="screen-title">Create &amp; Distribute Content</h2>
-          <p class="screen-subtitle">Draft your post once. Echo optimizes the caption and formatting for all target platforms.</p>
+        <div class="screen-header-icon" style="background:#f5f3ff; color:#8b5cf6; border:1px solid #ede9fe;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
         </div>
+        <div>
+          <h2 class="screen-title">Compose Post</h2>
+          <p class="screen-subtitle">Create and schedule content across all your connected platforms.</p>
+        </div>
+      </div>
+      <button type="button" class="view-tab-btn" style="background:#ffffff; border:1px solid #e5e7eb; font-size:12px; font-weight:600; color:#4b5563; padding:7px 14px; border-radius:8px; cursor:pointer;" onclick="const p = document.getElementById('composePreviewCard'); p.style.display = p.style.display === 'none' ? 'block' : 'none';">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+        </svg>
+        <span>Show Preview</span>
+      </button>
+    </div>
+
+    <!-- Live Preview Card (toggleable) -->
+    <div id="composePreviewCard" class="settings-section-card" style="display:none; background:#fafafa; border:1.5px dashed #8b5cf6;">
+      <h4 class="settings-section-title" style="color:#7c3aed; margin-bottom:8px;">Live Preview</h4>
+      <p id="composePreviewText" style="font-size:13.5px; color:#374151; white-space:pre-wrap;">(Type in the content box below to preview your post live)</p>
+    </div>
+
+    <!-- Card 1: Select Platforms -->
+    <div class="settings-section-card">
+      <h4 class="settings-section-title">Select Platforms</h4>
+      <p class="settings-section-desc" style="margin-bottom:14px;">Choose which platforms to post to</p>
+      <div style="border:1.5px dashed #e5e7eb; border-radius:12px; padding:22px; text-align:center; font-size:13px; color:#6b7280;">
+        No connected accounts. <a href="/accounts" style="color:#7c3aed; font-weight:600; text-decoration:none;">Connect a platform</a> to get started.
       </div>
     </div>
 
-    <div class="card-panel">
-      <div style="margin-bottom:16px;">
-        <span style="font-size:12px; font-weight:700; display:block; margin-bottom:8px; color:#6b7280;">SELECT TARGET CHANNELS:</span>
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <span class="channel-chip active" onclick="this.classList.toggle('active')">Twitter / X</span>
-          <span class="channel-chip active" onclick="this.classList.toggle('active')">Instagram</span>
-          <span class="channel-chip active" onclick="this.classList.toggle('active')">LinkedIn</span>
-          <span class="channel-chip active" onclick="this.classList.toggle('active')">Threads</span>
-          <span class="channel-chip active" onclick="this.classList.toggle('active')">TikTok</span>
-          <span class="channel-chip active" onclick="this.classList.toggle('active')">YouTube</span>
-          <span class="channel-chip active" onclick="this.classList.toggle('active')">Pinterest</span>
-        </div>
+    <!-- Card 2: Post Content -->
+    <div class="settings-section-card">
+      <h4 class="settings-section-title" style="margin-bottom:14px;">Post Content</h4>
+      
+      <div style="margin-bottom:12px;">
+        <button type="button" onclick="const t = document.getElementById('composeTextarea'); t.value = '🚀 Excited to share our latest product updates! Unified social scheduling powered by Echo intelligence.'; t.focus(); const p = document.getElementById('composePreviewText'); if(p) p.innerText = t.value;" style="display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border:1px solid #ede9fe; background:#faf5ff; color:#8b5cf6; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+          </svg>
+          Write with AI
+        </button>
       </div>
 
-      <div style="display:grid; gap:16px;">
-        <textarea rows="5" id="composeContent" style="width:100%; border:1px solid #e5e7eb; border-radius:12px; padding:14px; font-family:inherit; outline:none; font-size:14px;" placeholder="What do you want to share across your channels today?">🚀 Excited to announce our newest update! Unified intelligence for creators and teams.</textarea>
-        
-        <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
-          <button class="btn-pill" onclick="alert('Post published successfully!'); window.location.href='/dashboard';">Publish Now ↗</button>
-          <button class="btn-pill-secondary" onclick="alert('Post scheduled for next optimal slot!'); window.location.href='/calendar';">Schedule for Best Time 📅</button>
-          <button class="btn-pill-secondary" onclick="alert('Draft saved!'); window.location.href='/dashboard';">Save Draft</button>
-          <a href="/dashboard" style="font-size:13px; color:#6b7280; text-decoration:none; margin-left:auto;">Cancel</a>
+      <textarea id="composeTextarea" rows="6" placeholder="What's on your mind? Write your post here..." oninput="const p = document.getElementById('composePreviewText'); if(p) p.innerText = this.value || '(Type in the content box below to preview your post live)';" style="width:100%; border:1px solid #e5e7eb; border-radius:12px; padding:14px 16px; font-family:inherit; font-size:13.5px; outline:none; resize:vertical; box-sizing:border-box; color:#111827;"></textarea>
+    </div>
+
+    <!-- Card 3: Media -->
+    <div class="settings-section-card">
+      <h4 class="settings-section-title">Media</h4>
+      <p class="settings-section-desc" style="margin-bottom:14px;">Attach images or videos to your post</p>
+      
+      <div onclick="document.getElementById('composeFileInput').click();" style="border:1.5px dashed #e5e7eb; border-radius:12px; padding:28px 20px; text-align:center; background:#fafafa; cursor:pointer; transition:all 0.15s ease;">
+        <input type="file" id="composeFileInput" style="display:none;" onchange="if(this.files.length) { document.getElementById('mediaFileName').innerText = 'Selected: ' + this.files[0].name; }" />
+        <div style="display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:50%; background:#f3f4f6; color:#9ca3af; margin-bottom:8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
         </div>
+        <p id="mediaFileName" style="font-size:13px; font-weight:600; color:#4b5563; margin:0;">Drop files here or click to upload</p>
+        <p style="font-size:11.5px; color:#9ca3af; margin:4px 0 0;">PNG, JPG, GIF, WebP, MP4 — max 50MB each</p>
       </div>
+    </div>
+
+    <!-- Card 4: Schedule for later -->
+    <div class="settings-section-card" style="display:flex; justify-content:space-between; align-items:center; gap:16px;">
+      <div>
+        <h4 class="settings-section-title">Schedule for later</h4>
+        <p class="settings-section-desc" style="margin-bottom:0;">Pick a date and time to publish automatically</p>
+      </div>
+      <span class="toggle-switch-ui off" onclick="this.classList.toggle('off');"></span>
+    </div>
+
+    <!-- Bottom Action Buttons -->
+    <div style="display:flex; align-items:center; gap:12px; margin-top:20px; margin-bottom:40px;">
+      <button type="button" onclick="alert('Draft saved!'); window.location.href='/dashboard';" style="display:inline-flex; align-items:center; gap:6px; padding:9px 18px; border:1px solid #111827; border-radius:8px; background:#fff; font-size:12.5px; font-weight:700; color:#111827; cursor:pointer;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+          <polyline points="17 21 17 13 7 13 7 21"></polyline>
+          <polyline points="7 3 7 8 15 8"></polyline>
+        </svg>
+        Save as Draft
+      </button>
+
+      <button type="button" onclick="alert('Post published successfully!'); window.location.href='/dashboard';" style="display:inline-flex; align-items:center; gap:6px; padding:9px 22px; border:0; border-radius:8px; background:linear-gradient(135deg, #a855f7, #ec4899); font-size:12.5px; font-weight:700; color:#fff; cursor:pointer; box-shadow:0 4px 14px rgba(168,85,247,0.25);">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+        Publish Now
+      </button>
     </div>
     `}
   </div>
