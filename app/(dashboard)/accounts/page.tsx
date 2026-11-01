@@ -1,5 +1,6 @@
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { users, socialAccounts } from "@/lib/db/schema";
@@ -7,7 +8,7 @@ import { eq, and } from "drizzle-orm";
 import { PLATFORMS } from "@/lib/social/platforms";
 import { AccountsToastHandler } from "./toast-handler";
 import { ConnectButton } from "./connect-button";
-import { Users, Link2, Unlink } from "lucide-react";
+import { Users, Link2, Unlink, ArrowLeft, PenSquare, MessageSquareReply } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -135,8 +136,26 @@ export default async function AccountsPage() {
       {/* Toast Handler Client Component */}
       <AccountsToastHandler />
 
+      {/* Breadcrumb & Quick Links */}
+      <div className="flex items-center justify-between text-xs font-semibold text-zinc-500">
+        <div className="flex items-center gap-2">
+          <Link href="/dashboard" className="hover:text-zinc-900 flex items-center gap-1 transition-colors">
+            <ArrowLeft className="h-3 w-3" />
+            <span>Dashboard</span>
+          </Link>
+          <span>/</span>
+          <Link href="/compose" className="hover:text-zinc-900 transition-colors">
+            Compose
+          </Link>
+          <span>/</span>
+          <Link href="/auto-reply" className="hover:text-zinc-900 transition-colors">
+            Auto-Reply
+          </Link>
+        </div>
+      </div>
+
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-purple-300 flex items-center gap-2">
             <Link2 className="h-8 w-8 text-violet-500" />
@@ -145,6 +164,22 @@ export default async function AccountsPage() {
           <p className="text-zinc-500 dark:text-zinc-400 mt-1.5 text-sm">
             Link and manage your brand's social media platforms to schedule and automate posts.
           </p>
+        </div>
+        <div className="flex items-center gap-2 flex-wrap">
+          <Link
+            href="/auto-reply"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-zinc-700 bg-white border border-zinc-200 rounded-lg hover:bg-zinc-50 transition-colors"
+          >
+            <MessageSquareReply className="h-3.5 w-3.5 text-emerald-600" />
+            Auto-Reply
+          </Link>
+          <Link
+            href="/compose"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 hover:from-indigo-600 hover:to-pink-600 rounded-lg shadow-xs transition-colors"
+          >
+            <PenSquare className="h-3.5 w-3.5" />
+            Compose Post
+          </Link>
         </div>
       </div>
 
@@ -256,6 +291,25 @@ export default async function AccountsPage() {
             </Card>
           );
         })}
+      </div>
+
+      {/* Bottom CTA to Compose */}
+      <div className="rounded-2xl border border-zinc-200 bg-linear-to-r from-violet-50/70 via-indigo-50/50 to-pink-50/40 p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
+        <div>
+          <h3 className="text-base font-bold text-zinc-900">Ready to publish content?</h3>
+          <p className="text-xs text-zinc-500 mt-1">
+            {accounts.length > 0
+              ? `You have ${accounts.length} social account${accounts.length === 1 ? "" : "s"} linked. Compose and publish across all of them at once.`
+              : "Connect your social channels above, then jump into Compose to create and schedule posts."}
+          </p>
+        </div>
+        <Link
+          href="/compose"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 hover:from-indigo-600 hover:to-pink-600 text-white font-semibold text-xs shadow-md shadow-indigo-500/20 shrink-0 hover:-translate-y-0.5 transition-all"
+        >
+          <PenSquare className="h-4 w-4" />
+          Create New Post
+        </Link>
       </div>
     </div>
   );

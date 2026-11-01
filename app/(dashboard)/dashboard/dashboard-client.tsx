@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { formatDistanceToNow, format, isPast } from "date-fns";
 import { toast } from "sonner";
 import {
-  Send, CheckCircle2, XCircle, FileText, CalendarClock,
+  Send, CheckCircle2, Check, XCircle, FileText, CalendarClock,
   Users, MessageSquareReply, PenSquare, Calendar,
   ArrowRight, Clock, TrendingUp, Image as ImageIcon,
   LayoutGrid, Trash2, AlertCircle,
@@ -107,25 +107,39 @@ function platformAbbr(platform: string) {
 // ─── Stat Card ────────────────────────────────────────────────────────────────
 
 function StatCard({
-  label, value, icon: Icon, iconColor, bgColor, trend,
+  label, value, icon: Icon, iconColor, bgColor, trend, href, isCircle,
 }: {
   label: string; value: number; icon: React.ElementType;
-  iconColor: string; bgColor: string; trend?: string;
+  iconColor: string; bgColor: string; trend?: string; href?: string; isCircle?: boolean;
 }) {
-  return (
-    <div className="bg-white rounded-xl border border-zinc-200 shadow-xs p-5 flex flex-col gap-3 hover:shadow-sm transition-shadow">
+  const content = (
+    <div className="bg-white rounded-2xl border border-zinc-200/80 shadow-xs p-5 sm:p-6 flex flex-col justify-between hover:shadow-sm hover:border-zinc-300 transition-all group">
       <div className="flex items-center justify-between">
-        <p className="text-sm font-medium text-zinc-500">{label}</p>
-        <div className={cn("h-9 w-9 rounded-lg flex items-center justify-center", bgColor)}>
-          <Icon className={cn("h-4.5 w-4.5", iconColor)} />
+        <p className="text-xs sm:text-sm font-medium text-zinc-500">{label}</p>
+        <div className={cn(
+          "h-7 w-7 flex items-center justify-center shrink-0 border",
+          isCircle ? "rounded-full" : "rounded-lg",
+          bgColor
+        )}>
+          <Icon className={cn("h-3.5 w-3.5", iconColor)} strokeWidth={isCircle ? 2.5 : 2} />
         </div>
       </div>
-      <div>
+      <div className="mt-3">
         <p className="text-3xl font-extrabold text-zinc-900 tracking-tight">{value}</p>
-        {trend && <p className="text-xs text-zinc-400 mt-0.5">{trend}</p>}
+        {trend && <p className="text-xs text-zinc-400 mt-1 font-normal">{trend}</p>}
       </div>
     </div>
   );
+
+  if (href) {
+    return (
+      <Link href={href} className="block no-underline">
+        {content}
+      </Link>
+    );
+  }
+
+  return content;
 }
 
 // ─── Countdown Timer ──────────────────────────────────────────────────────────
@@ -146,10 +160,12 @@ function Countdown({ date }: { date: Date }) {
 // ─── Recent Posts Table ───────────────────────────────────────────────────────
 
 function RecentPostsTable({
-  posts, onDelete,
+  posts, onDelete, onEdit, onCompose,
 }: {
   posts: RecentPost[];
   onDelete: (id: string) => void;
+  onEdit: (id: string) => void;
+  onCompose: () => void;
 }) {
   if (posts.length === 0) {
     return (
@@ -158,7 +174,15 @@ function RecentPostsTable({
           <FileText className="h-6 w-6 text-zinc-300" />
         </div>
         <p className="text-sm font-semibold text-zinc-500">No posts yet</p>
-        <p className="text-xs text-zinc-400 mt-1">Create your first post to get started.</p>
+        <p className="text-xs text-zinc-400 mt-1 mb-4">Create your first post to get started.</p>
+        <Button
+          size="sm"
+          onClick={onCompose}
+          className="bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 hover:from-indigo-600 hover:to-pink-600 text-white rounded-xl shadow-xs text-xs font-semibold gap-1.5 px-4 h-8"
+        >
+          <PenSquare className="h-3.5 w-3.5" />
+          Create First Post
+        </Button>
       </div>
     );
   }
@@ -173,7 +197,7 @@ function RecentPostsTable({
             <th className="text-left py-2.5 px-3 text-[11px] font-bold text-zinc-400 uppercase tracking-wider hidden sm:table-cell">Platforms</th>
             <th className="text-left py-2.5 px-3 text-[11px] font-bold text-zinc-400 uppercase tracking-wider">Status</th>
             <th className="text-left py-2.5 px-3 text-[11px] font-bold text-zinc-400 uppercase tracking-wider hidden md:table-cell">Date</th>
-            <th className="w-8" />
+            <th className="w-16" />
           </tr>
         </thead>
         <tbody className="divide-y divide-zinc-50">
@@ -201,7 +225,12 @@ function RecentPostsTable({
                 </td>
                 {/* Content */}
                 <td className="py-3 px-3 max-w-[200px]">
-                  <p className="text-xs text-zinc-700 line-clamp-2 leading-relaxed">{post.content}</p>
+                  <p
+                    onClick={() => onEdit(post.id)}
+                    className="text-xs text-zinc-700 line-clamp-2 leading-relaxed cursor-pointer hover:text-indigo-600 transition-colors"
+                  >
+                    {post.content}
+                  </p>
                 </td>
                 {/* Platforms */}
                 <td className="py-3 px-3 hidden sm:table-cell">
@@ -232,32 +261,43 @@ function RecentPostsTable({
                     {format(dateToShow, "MMM d, yyyy")}
                   </span>
                 </td>
-                {/* Delete */}
+                {/* Actions: Edit & Delete */}
                 <td className="py-3 px-2">
-                  <AlertDialog>
-                    <AlertDialogTrigger
-                      render={
-                        <Button variant="ghost" size="icon"
-                          className="h-7 w-7 opacity-0 group-hover:opacity-100 text-zinc-400 hover:text-red-500 hover:bg-red-50 transition-all">
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </Button>
-                      }
-                    />
-                    <AlertDialogContent>
-                      <AlertDialogHeader>
-                        <AlertDialogTitle>Delete post?</AlertDialogTitle>
-                        <AlertDialogDescription>
-                          This will permanently delete the post{post.status === "SCHEDULED" ? " and cancel the scheduled publish" : ""}. This cannot be undone.
-                        </AlertDialogDescription>
-                      </AlertDialogHeader>
-                      <AlertDialogFooter>
-                        <AlertDialogCancel>Cancel</AlertDialogCancel>
-                        <AlertDialogAction onClick={() => onDelete(post.id)} className="bg-red-600 hover:bg-red-700 text-white">
-                          Delete
-                        </AlertDialogAction>
-                      </AlertDialogFooter>
-                    </AlertDialogContent>
-                  </AlertDialog>
+                  <div className="flex items-center gap-1 justify-end opacity-0 group-hover:opacity-100 transition-opacity">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => onEdit(post.id)}
+                      className="h-7 w-7 text-zinc-400 hover:text-indigo-600 hover:bg-indigo-50 transition-all"
+                      title="Edit Post"
+                    >
+                      <PenSquare className="h-3.5 w-3.5" />
+                    </Button>
+                    <AlertDialog>
+                      <AlertDialogTrigger
+                        render={
+                          <Button variant="ghost" size="icon"
+                            className="h-7 w-7 text-zinc-400 hover:text-red-500 hover:bg-red-50 transition-all">
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </Button>
+                        }
+                      />
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Delete post?</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            This will permanently delete the post{post.status === "SCHEDULED" ? " and cancel the scheduled publish" : ""}. This cannot be undone.
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>Cancel</AlertDialogCancel>
+                          <AlertDialogAction onClick={() => onDelete(post.id)} className="bg-red-600 hover:bg-red-700 text-white">
+                            Delete
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                  </div>
                 </td>
               </tr>
             );
@@ -325,7 +365,14 @@ function UpcomingSchedule({ posts }: { posts: UpcomingPost[] }) {
       <div className="flex flex-col items-center justify-center py-8 text-center">
         <CalendarClock className="h-8 w-8 text-zinc-200 mb-2" />
         <p className="text-sm text-zinc-400 font-medium">No upcoming posts</p>
-        <p className="text-xs text-zinc-300 mt-1">Schedule a post to see it here.</p>
+        <p className="text-xs text-zinc-300 mt-1 mb-3">Schedule a post to see it here.</p>
+        <Link
+          href="/compose"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-600 hover:text-violet-700 bg-violet-50 hover:bg-violet-100 border border-violet-200 rounded-full px-3 py-1.5 transition-colors"
+        >
+          <PenSquare className="h-3 w-3" />
+          Schedule a post
+        </Link>
       </div>
     );
   }
@@ -335,14 +382,16 @@ function UpcomingSchedule({ posts }: { posts: UpcomingPost[] }) {
       {posts.map((post) => {
         const d = new Date(post.scheduledFor);
         return (
-          <div key={post.id}
-            className="flex items-start gap-3 p-3 rounded-xl bg-zinc-50 border border-zinc-100 hover:border-violet-200 hover:bg-violet-50/30 transition-colors group"
+          <Link
+            key={post.id}
+            href={`/compose?edit=${post.id}`}
+            className="flex items-start gap-3 p-3 rounded-xl bg-zinc-50 border border-zinc-100 hover:border-violet-200 hover:bg-violet-50/30 transition-colors group text-left no-underline block"
           >
-            <div className="h-9 w-9 rounded-lg bg-violet-100 flex items-center justify-center shrink-0">
+            <div className="h-9 w-9 rounded-lg bg-violet-100 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               <CalendarClock className="h-4 w-4 text-violet-600" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-xs text-zinc-700 font-medium line-clamp-1">{post.content}</p>
+              <p className="text-xs text-zinc-700 font-medium line-clamp-1 group-hover:text-violet-700 transition-colors">{post.content}</p>
               <div className="flex items-center gap-2 mt-1 flex-wrap">
                 <Countdown date={d} />
                 <span className="text-[10px] text-zinc-400">·</span>
@@ -364,7 +413,7 @@ function UpcomingSchedule({ posts }: { posts: UpcomingPost[] }) {
                 </div>
               )}
             </div>
-          </div>
+          </Link>
         );
       })}
     </div>
@@ -394,127 +443,118 @@ export function DashboardClient({
     {
       label: "Total Published",
       value: stats.totalPublished,
-      icon: CheckCircle2,
-      iconColor: "text-emerald-600",
-      bgColor: "bg-emerald-50",
+      icon: Check,
+      iconColor: "text-emerald-500",
+      bgColor: "bg-emerald-50 border-emerald-100/70",
       trend: "All time",
+      href: "/calendar",
+      isCircle: true,
     },
     {
       label: "Posts Scheduled",
       value: stats.scheduled,
-      icon: CalendarClock,
-      iconColor: "text-violet-600",
-      bgColor: "bg-violet-50",
+      icon: Calendar,
+      iconColor: "text-purple-600",
+      bgColor: "bg-purple-50 border-purple-100/70",
       trend: "Upcoming",
+      href: "/calendar",
+      isCircle: false,
     },
     {
       label: "Auto-Replies Active",
       value: stats.autoRepliesActive,
       icon: MessageSquareReply,
       iconColor: "text-sky-600",
-      bgColor: "bg-sky-50",
+      bgColor: "bg-sky-50 border-sky-100/70",
       trend: "Active rules",
+      href: "/auto-reply",
+      isCircle: false,
     },
     {
       label: "Connected Accounts",
       value: stats.connectedAccounts,
       icon: Users,
       iconColor: "text-pink-600",
-      bgColor: "bg-pink-50",
+      bgColor: "bg-pink-50 border-pink-100/70",
       trend: "Platforms linked",
+      href: "/accounts",
+      isCircle: false,
     },
   ];
 
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-8">
 
-      {/* ── Header ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 className="text-3xl font-extrabold tracking-tight text-zinc-900">
-            {user.firstName ? `Welcome back, ${user.firstName} 👋` : "Dashboard"}
-          </h2>
-          <p className="text-zinc-500 mt-1 text-sm">
-            Here's what's happening with your content today.
-          </p>
-        </div>
-        {/* <div className="flex gap-2 flex-wrap">
-          <Button variant="outline" size="sm"
-            className="text-xs font-semibold gap-1.5 border-zinc-200 h-9"
-            onClick={() => router.push("/calendar")}>
-            <Calendar className="h-3.5 w-3.5" />
-            View Calendar
-          </Button>
-          <Button size="sm"
-            className="text-xs font-semibold gap-1.5 h-9 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 hover:from-indigo-600 hover:to-pink-600 text-white border-0 shadow-md shadow-indigo-500/20"
-            onClick={() => router.push("/compose")}>
-            <PenSquare className="h-3.5 w-3.5" />
-            New Post
-          </Button>
-        </div> */}
+      {/* ── Header matching screenshot ── */}
+      <div>
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900">
+          Dashboard
+        </h1>
+        <p className="text-zinc-500 text-sm mt-1">
+          Here's what's happening with your content today.
+        </p>
       </div>
 
-      {/* ── Stats Cards ── */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* ── Stats Cards: 4 in a row ── */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {statCards.map((card) => (
           <StatCard key={card.label} {...card} />
         ))}
       </div>
 
-      {/* ── Main grid: chart + upcoming ── */}
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1fr_320px]">
+      {/* ── Main grid: chart (2 cols) + upcoming (1 col) ── */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
 
         {/* Platform Activity Chart */}
-        <div className="bg-white rounded-xl border border-zinc-200 shadow-xs p-4 sm:p-5 overflow-hidden">
-
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-4">
-
+        <div className="lg:col-span-2 bg-white rounded-2xl border border-zinc-200/80 shadow-xs p-6 flex flex-col justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
             <div>
-              <h3 className="text-sm sm:text-base font-bold text-zinc-800">
+              <h3 className="text-base font-bold text-zinc-900">
                 Platform Activity
               </h3>
-
               <p className="text-xs text-zinc-400 mt-0.5">
                 Posts per platform — last 30 days
               </p>
             </div>
 
-            {/* Legend */}
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-[10px] font-semibold text-zinc-500">
-
-              <span className="flex items-center gap-1">
-                <span className="h-2 w-2 rounded-full bg-violet-500 inline-block shrink-0" />
+            {/* Legend matching screenshot */}
+            <div className="flex items-center gap-3 text-[11px] font-medium text-zinc-500">
+              <span className="flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-[#8b5cf6] inline-block shrink-0" />
                 Total
               </span>
-
-              <span className="flex items-center gap-1">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 inline-block shrink-0" />
+              <span className="flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-[#10b981] inline-block shrink-0" />
                 Published
               </span>
-
-              <span className="flex items-center gap-1">
-                <span className="h-2 w-2 rounded-full bg-red-400 inline-block shrink-0" />
+              <span className="flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-[#ef4444] inline-block shrink-0" />
                 Failed
               </span>
             </div>
           </div>
 
-          {/* Chart */}
-          <div className="w-full overflow-x-auto">
-            <PlatformChart data={chartData} />
+          {/* Chart or Empty state */}
+          <div className="flex-1 min-h-[220px] flex items-center justify-center">
+            {chartData.length === 0 ? (
+              <div className="flex flex-col items-center justify-center text-center py-8">
+                <TrendingUp className="h-8 w-8 text-zinc-300 stroke-[1.5] mb-2" />
+                <p className="text-sm font-semibold text-zinc-500">No activity in the last 30 days</p>
+                <p className="text-xs text-zinc-400 mt-1">Start posting to see your platform stats.</p>
+              </div>
+            ) : (
+              <PlatformChart data={chartData} />
+            )}
           </div>
         </div>
 
         {/* Upcoming Schedule */}
-        <div className="bg-white rounded-xl border border-zinc-200 shadow-xs p-4 sm:p-5">
-
-          <div className="flex items-start justify-between gap-3 mb-4">
-
+        <div className="lg:col-span-1 bg-white rounded-2xl border border-zinc-200/80 shadow-xs p-6 flex flex-col justify-between">
+          <div className="flex items-start justify-between gap-2 mb-4">
             <div>
-              <h3 className="text-sm sm:text-base font-bold text-zinc-800">
+              <h3 className="text-base font-bold text-zinc-900">
                 Upcoming Schedule
               </h3>
-
               <p className="text-xs text-zinc-400 mt-0.5">
                 Next 5 scheduled posts
               </p>
@@ -522,68 +562,57 @@ export function DashboardClient({
 
             <Link
               href="/calendar"
-              className="shrink-0 text-[11px] font-semibold text-violet-600 hover:text-violet-700 flex items-center gap-1"
+              className="text-xs font-semibold text-purple-600 hover:text-purple-700 flex items-center gap-1 shrink-0"
             >
-              View all
-              <ArrowRight className="h-3 w-3" />
+              View all →
             </Link>
           </div>
 
-          <div className="overflow-hidden">
-            <UpcomingSchedule posts={upcomingPosts} />
+          <div className="flex-1 min-h-[220px] flex items-center justify-center">
+            {upcomingPosts.length === 0 ? (
+              <div className="flex flex-col items-center justify-center text-center py-8">
+                <CalendarClock className="h-8 w-8 text-zinc-300 stroke-[1.5] mb-2" />
+                <p className="text-sm font-semibold text-zinc-500">No upcoming posts</p>
+                <p className="text-xs text-zinc-400 mt-1">Schedule a post to see it here.</p>
+              </div>
+            ) : (
+              <UpcomingSchedule posts={upcomingPosts} />
+            )}
           </div>
         </div>
       </div>
 
       {/* ── Recent Posts Table ── */}
-      <div className="bg-white rounded-xl border border-zinc-200 shadow-xs">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-zinc-100">
+      <div className="bg-white rounded-2xl border border-zinc-200/80 shadow-xs p-6">
+        <div className="flex items-start justify-between gap-4 mb-4">
           <div>
-            <h3 className="text-sm font-bold text-zinc-800">Recent Posts</h3>
+            <h3 className="text-base font-bold text-zinc-900">Recent Posts</h3>
             <p className="text-xs text-zinc-400 mt-0.5">Last 10 posts across all platforms</p>
           </div>
-          <Link href="/calendar"
-            className="text-[11px] font-semibold text-violet-600 hover:text-violet-700 flex items-center gap-1">
-            View all <ArrowRight className="h-3 w-3" />
+          <Link
+            href="/calendar"
+            className="text-xs font-semibold text-purple-600 hover:text-purple-700 flex items-center gap-1 shrink-0"
+          >
+            View all →
           </Link>
         </div>
-        <div className="px-2 py-1">
-          <RecentPostsTable posts={posts} onDelete={handleDelete} />
+        <div className="min-h-[180px] flex items-center justify-center">
+          {posts.length === 0 ? (
+            <div className="flex flex-col items-center justify-center text-center py-8">
+              <FileText className="h-8 w-8 text-zinc-300 stroke-[1.5] mb-2" />
+              <p className="text-sm font-semibold text-zinc-500">No posts yet</p>
+              <p className="text-xs text-zinc-400 mt-1">Create your first post to get started.</p>
+            </div>
+          ) : (
+            <RecentPostsTable
+              posts={posts}
+              onDelete={handleDelete}
+              onEdit={(id) => router.push(`/compose?edit=${id}`)}
+              onCompose={() => router.push("/compose")}
+            />
+          )}
         </div>
       </div>
-
-      {/* ── Quick Actions ── */}
-      {/* <div className="grid gap-3 sm:grid-cols-2">
-        <button
-          type="button"
-          onClick={() => router.push("/compose")}
-          className="flex items-center gap-4 p-4 bg-gradient-to-br from-violet-50 to-indigo-50 border border-violet-100 rounded-xl hover:border-violet-200 hover:shadow-sm transition-all text-left group"
-        >
-          <div className="h-10 w-10 rounded-xl bg-violet-600 flex items-center justify-center shadow-sm shadow-violet-500/30 group-hover:scale-105 transition-transform">
-            <PenSquare className="h-5 w-5 text-white" />
-          </div>
-          <div>
-            <p className="text-sm font-bold text-zinc-800">Create New Post</p>
-            <p className="text-xs text-zinc-500 mt-0.5">Write, schedule, or publish instantly</p>
-          </div>
-          <ArrowRight className="h-4 w-4 text-zinc-400 ml-auto group-hover:translate-x-1 transition-transform" />
-        </button>
-
-        <button
-          type="button"
-          onClick={() => router.push("/calendar")}
-          className="flex items-center gap-4 p-4 bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 rounded-xl hover:border-emerald-200 hover:shadow-sm transition-all text-left group"
-        >
-          <div className="h-10 w-10 rounded-xl bg-emerald-600 flex items-center justify-center shadow-sm shadow-emerald-500/30 group-hover:scale-105 transition-transform">
-            <Calendar className="h-5 w-5 text-white" />
-          </div>
-          <div>
-            <p className="text-sm font-bold text-zinc-800">View Calendar</p>
-            <p className="text-xs text-zinc-500 mt-0.5">See your full content schedule</p>
-          </div>
-          <ArrowRight className="h-4 w-4 text-zinc-400 ml-auto group-hover:translate-x-1 transition-transform" />
-        </button>
-      </div> */}
 
     </div>
   );

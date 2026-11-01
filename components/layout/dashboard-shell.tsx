@@ -9,9 +9,9 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-zinc-50">
+    <div className="min-h-screen bg-[#fbfbfd] text-zinc-900">
       {/* ── Desktop sidebar (fixed, hidden on mobile) ── */}
-      <aside className="hidden md:flex md:flex-col md:fixed md:inset-y-0 md:w-72 z-30 border-r border-zinc-200 bg-sidebar shadow-sm">
+      <aside className="hidden md:flex md:flex-col md:fixed md:inset-y-0 md:w-64 z-30 border-r border-zinc-200/80 bg-white">
         <SidebarNav />
       </aside>
 
@@ -22,9 +22,9 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
       />
 
       {/* ── Main content area ── */}
-      <div className="md:pl-72 flex flex-col min-h-screen">
+      <div className="md:pl-64 flex flex-col min-h-screen">
         <Topbar onMenuOpen={() => setMobileOpen(true)} />
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
+        <main className="flex-1 px-6 sm:px-8 lg:px-10 py-4 sm:py-6">
           {children}
         </main>
       </div>

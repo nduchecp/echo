@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import Link from "next/link";
 import { toast } from "sonner";
 import {
   MessageSquareReply,
@@ -15,6 +16,7 @@ import {
   X,
   Loader2,
   AlertTriangle,
+  ArrowLeft,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -453,16 +455,62 @@ export function AutoReplyClient({ rules: initialRules, accounts, plan, ruleLimit
   return (
     <div className="max-w-5xl mx-auto space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-8">
 
-      {/* Header */}
-      <div>
-        <h2 className="text-3xl font-extrabold tracking-tight text-zinc-900 flex items-center gap-2">
-          <MessageSquareReply className="h-8 w-8 text-emerald-500" />
-          Auto-Reply
-        </h2>
-        <p className="text-zinc-500 mt-1 text-sm">
-          Automatically reply to comments based on keyword triggers or AI-generated responses.
-        </p>
+      {/* Breadcrumb & Navigation */}
+      <div className="flex items-center justify-between text-xs font-semibold text-zinc-500">
+        <div className="flex items-center gap-2">
+          <Link href="/dashboard" className="hover:text-zinc-900 flex items-center gap-1 transition-colors">
+            <ArrowLeft className="h-3 w-3" />
+            <span>Dashboard</span>
+          </Link>
+          <span>/</span>
+          <Link href="/accounts" className="hover:text-zinc-900 transition-colors">
+            Accounts ({accounts.length})
+          </Link>
+          <span>/</span>
+          <Link href="/compose" className="hover:text-zinc-900 transition-colors">
+            Compose
+          </Link>
+        </div>
       </div>
+
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 className="text-3xl font-extrabold tracking-tight text-zinc-900 flex items-center gap-2">
+            <MessageSquareReply className="h-8 w-8 text-emerald-500" />
+            Auto-Reply
+          </h2>
+          <p className="text-zinc-500 mt-1 text-sm">
+            Automatically reply to comments based on keyword triggers or AI-generated responses.
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          <Link
+            href="/accounts"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-zinc-700 bg-white border border-zinc-200 rounded-lg hover:bg-zinc-50 transition-colors"
+          >
+            Manage Accounts ({accounts.length})
+          </Link>
+        </div>
+      </div>
+
+      {/* Warning if no accounts connected */}
+      {accounts.length === 0 && (
+        <div className="flex items-start justify-between gap-3 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3">
+          <div>
+            <p className="text-sm font-semibold text-blue-900">No social accounts connected</p>
+            <p className="text-xs text-blue-700 mt-0.5">
+              Connect a social account to attach auto-reply rules to your active channels.
+            </p>
+          </div>
+          <Link
+            href="/accounts"
+            className="inline-flex items-center gap-1 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shrink-0 transition-colors"
+          >
+            Connect Channels
+          </Link>
+        </div>
+      )}
 
       {/* Plan upgrade warning */}
       {ruleLimit === 0 && (

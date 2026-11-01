@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Send, Clock, FileText, PenSquare, Eye } from "lucide-react";
+import { Send, Clock, FileText, PenSquare, Eye, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -116,6 +117,24 @@ export function ComposeClient({ connectedAccounts, editPost }: ComposeClientProp
 
   return (
     <div className="max-w-6xl mx-auto space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-12">
+      {/* Breadcrumb & Navigation */}
+      <div className="flex items-center justify-between text-xs font-semibold text-zinc-500">
+        <div className="flex items-center gap-2">
+          <Link href="/dashboard" className="hover:text-zinc-900 flex items-center gap-1 transition-colors">
+            <ArrowLeft className="h-3 w-3" />
+            <span>Dashboard</span>
+          </Link>
+          <span>/</span>
+          <Link href="/calendar" className="hover:text-zinc-900 transition-colors">
+            Calendar
+          </Link>
+          <span>/</span>
+          <Link href="/accounts" className="hover:text-zinc-900 transition-colors">
+            Accounts ({connectedAccounts.length})
+          </Link>
+        </div>
+      </div>
+
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
@@ -215,14 +234,23 @@ export function ComposeClient({ connectedAccounts, editPost }: ComposeClientProp
           </Card>
 
           {/* Action Buttons */}
-          <div className="flex flex-wrap gap-3 pt-1">
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => router.push("/dashboard")}
+              disabled={isSubmitting}
+              className="text-sm font-semibold text-zinc-600 hover:text-zinc-900 border-zinc-200"
+            >
+              Cancel
+            </Button>
             {scheduledFor ? (
               /* Schedule toggle is ON — show only Schedule Post */
               <Button
                 type="button"
                 onClick={() => submit("schedule")}
                 disabled={isSubmitting || !scheduledFor}
-                className="font-semibold text-sm gap-2 bg-linear-to-r from-violet-500 to-purple-600 hover:from-violet-600 hover:to-purple-700 text-white border-0 shadow-lg shadow-violet-500/20 hover:shadow-violet-500/35 transition-all duration-300 hover:-translate-y-0.5"
+                className="font-semibold text-sm gap-2 bg-linear-to-r from-violet-500 to-purple-600 hover:from-violet-600 hover:to-purple-700 text-white border-0 shadow-lg shadow-violet-500/20 hover:shadow-violet-500/35 transition-all duration-300 hover:-translate-y-0.5 ml-auto"
               >
                 <Clock className="h-4 w-4" />
                 {isSubmitting ? "Scheduling..." : "Schedule Post"}
