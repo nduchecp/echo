@@ -1816,27 +1816,21 @@ body {
   align-items: center;
   gap: 12px;
   padding: 9px 12px;
-  border-radius: 10px;
+  border-radius: 8px;
   font-size: 13.5px;
   font-weight: 500;
-  color: #6b7280;
+  color: #64748b;
   text-decoration: none;
-  transition: all 0.15s;
+  transition: all 0.15s ease;
 }
 .sidebar-link:hover {
-  background: #f9fafb;
-  color: #111827;
+  background: #f8fafc;
+  color: #0f172a;
 }
 .sidebar-link.active {
-  color: #111827;
+  background: #f1f5f9;
+  color: #0f172a;
   font-weight: 600;
-}
-.active-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #8b5cf6;
-  margin-left: auto;
 }
 
 .main-wrapper {
@@ -1858,35 +1852,48 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 18px;
-  background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
   color: #fff;
   font-weight: 600;
   font-size: 12.5px;
-  border-radius: 9999px;
+  border-radius: 8px;
   text-decoration: none;
   box-shadow: 0 2px 8px rgba(168, 85, 247, 0.2);
+  transition: all 0.15s ease;
+}
+.btn-topbar-new:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
 }
 .theme-circle {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid #e5e7eb;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
   background: #fff;
   display: grid;
   place-items: center;
   color: #4b5563;
   cursor: pointer;
+  transition: all 0.15s ease;
+}
+.theme-circle:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
 }
 .user-avatar-circle {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: #6366f1;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
   color: #fff;
   display: grid;
   place-items: center;
   cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.02em;
 }
 
 .dashboard-container {
@@ -1914,13 +1921,19 @@ body {
 }
 .stat-box {
   background: #ffffff;
-  border: 1px solid #eef0f5;
-  border-radius: 16px;
-  padding: 22px 24px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 1px 3px rgba(15,23,42,0.03);
   text-decoration: none;
   color: inherit;
   display: block;
+  transition: all 0.2s ease;
+}
+.stat-box:hover {
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+  box-shadow: 0 6px 16px rgba(15,23,42,0.06);
 }
 .stat-top {
   display: flex;
@@ -1928,32 +1941,34 @@ body {
   justify-content: space-between;
 }
 .stat-label {
-  font-size: 13px;
-  font-weight: 500;
-  color: #6b7280;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #64748b;
 }
 .stat-icon {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
   display: grid;
   place-items: center;
 }
 .stat-icon.circle {
-  border-radius: 50%;
+  border-radius: 8px;
 }
 .stat-icon.square {
   border-radius: 8px;
 }
 .stat-num {
-  font-size: 32px;
+  font-size: 30px;
   font-weight: 800;
-  color: #111827;
+  color: #0f172a;
   margin: 10px 0 2px;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 .stat-sub {
-  font-size: 12px;
-  color: #9ca3af;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #94a3b8;
 }
 
 .middle-row {
@@ -2000,10 +2015,11 @@ body {
   gap: 6px;
 }
 .legend-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
   display: inline-block;
+  flex-shrink: 0;
 }
 .view-all-link {
   font-size: 12px;
@@ -2043,7 +2059,7 @@ body {
 .subroute-box {
   background: #ffffff;
   border: 1px solid #eef0f5;
-  border-radius: 16px;
+  border-radius: 14px;
   padding: 24px;
   box-shadow: 0 1px 3px rgba(0,0,0,0.02);
 }
@@ -2052,7 +2068,7 @@ body {
   background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
   color: #fff;
   border: 0;
-  border-radius: 99px;
+  border-radius: 8px;
   font-size: 12.5px;
   font-weight: 600;
   text-decoration: none;
@@ -2066,7 +2082,7 @@ body {
   background: #f9fafb;
   color: #4b5563;
   border: 1px solid #e5e7eb;
-  border-radius: 99px;
+  border-radius: 8px;
   font-size: 12.5px;
   font-weight: 600;
   text-decoration: none;
@@ -2078,7 +2094,7 @@ body {
 .channel-chip {
   padding: 6px 12px;
   border: 1px solid #e5e7eb;
-  border-radius: 99px;
+  border-radius: 8px;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -2286,8 +2302,8 @@ body {
 }
 
 .filter-chip {
-  padding: 4px 14px;
-  border-radius: 99px;
+  padding: 5px 14px;
+  border-radius: 8px;
   font-size: 11.5px;
   font-weight: 600;
   border: 1px solid #e5e7eb;
@@ -2365,7 +2381,7 @@ body {
 .cal-num.today {
   background: #8b5cf6;
   color: #ffffff;
-  border-radius: 50%;
+  border-radius: 6px;
   font-weight: 700;
 }
 
@@ -2466,7 +2482,7 @@ body {
   font-weight: 600;
   color: #111827;
   border: 1px solid #e5e7eb;
-  border-radius: 99px;
+  border-radius: 6px;
   padding: 3px 10px;
   background: #ffffff;
 }
@@ -2522,7 +2538,7 @@ body {
   width: 38px;
   height: 22px;
   background: #111827;
-  border-radius: 99px;
+  border-radius: 6px;
   position: relative;
   cursor: pointer;
   display: inline-block;
@@ -2535,7 +2551,7 @@ body {
   width: 16px;
   height: 16px;
   background: #ffffff;
-  border-radius: 50%;
+  border-radius: 4px;
   position: absolute;
   top: 3px;
   right: 3px;
@@ -2579,7 +2595,6 @@ body {
           <rect x="3" y="14" width="7" height="7"></rect>
         </svg>
         <span>Dashboard</span>
-        ${activeRoute === 'dashboard' ? '<span class="active-dot"></span>' : ''}
       </a>
 
       <a class="sidebar-link ${activeRoute === 'calendar' ? 'active' : ''}" href="/calendar">
@@ -2590,7 +2605,6 @@ body {
           <line x1="3" y1="10" x2="21" y2="10"></line>
         </svg>
         <span>Calendar</span>
-        ${activeRoute === 'calendar' ? '<span class="active-dot"></span>' : ''}
       </a>
 
       <a class="sidebar-link ${activeRoute === 'auto-reply' ? 'active' : ''}" href="/auto-reply">
@@ -2600,7 +2614,6 @@ body {
           <path d="M7 11h7a2 2 0 0 1 2 2v1"></path>
         </svg>
         <span>Auto-Reply</span>
-        ${activeRoute === 'auto-reply' ? '<span class="active-dot"></span>' : ''}
       </a>
 
       <a class="sidebar-link ${activeRoute === 'accounts' ? 'active' : ''}" href="/accounts">
@@ -2611,7 +2624,6 @@ body {
           <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
         </svg>
         <span>Accounts</span>
-        ${activeRoute === 'accounts' ? '<span class="active-dot"></span>' : ''}
       </a>
 
       <a class="sidebar-link ${activeRoute === 'settings' ? 'active' : ''}" href="/settings">
@@ -2620,7 +2632,6 @@ body {
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
         </svg>
         <span>Settings</span>
-        ${activeRoute === 'settings' ? '<span class="active-dot"></span>' : ''}
       </a>
     </div>
   </div>
@@ -2652,10 +2663,7 @@ body {
     </div>
 
     <div class="user-avatar-circle" title="User Profile">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-        <circle cx="12" cy="7" r="4"></circle>
-      </svg>
+      EB
     </div>
   </div>
 
@@ -2669,7 +2677,7 @@ body {
       <a href="/calendar" class="stat-box">
         <div class="stat-top">
           <span class="stat-label">Total Published</span>
-          <div class="stat-icon circle" style="background:#ecfdf5; color:#10b981; border:1px solid #d1fae5;">
+          <div class="stat-icon square" style="background:#ecfdf5; color:#10b981; border:1px solid #d1fae5;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
@@ -2774,6 +2782,13 @@ body {
           </svg>
           <p class="empty-state-title">No upcoming posts</p>
           <p class="empty-state-sub">Schedule a post to see it here.</p>
+          <a href="/compose" style="margin-top:14px; display:inline-flex; align-items:center; gap:6px; padding:7px 14px; background:#f5f3ff; color:#7c3aed; border:1px solid #ede9fe; border-radius:8px; font-size:12px; font-weight:600; text-decoration:none;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+            Schedule a post
+          </a>
         </div>
       </div>
     </div>
@@ -2798,6 +2813,13 @@ body {
         </svg>
         <p class="empty-state-title">No posts yet</p>
         <p class="empty-state-sub">Create your first post to get started.</p>
+        <a href="/compose" style="margin-top:14px; display:inline-flex; align-items:center; gap:6px; padding:8px 16px; background:linear-gradient(135deg, #6366f1, #8b5cf6); color:#fff; border-radius:8px; font-size:12px; font-weight:600; text-decoration:none; box-shadow:0 2px 8px rgba(99,102,241,0.25);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Create First Post
+        </a>
       </div>
     </div>
     ` : activeRoute === 'calendar' ? `
@@ -2962,10 +2984,10 @@ body {
 
     <!-- Legend -->
     <div class="cal-legend-bar">
-      <span><span style="display:inline-block; width:7px; height:7px; border-radius:50%; background:#3b82f6; margin-right:4px;"></span> Scheduled</span>
-      <span><span style="display:inline-block; width:7px; height:7px; border-radius:50%; background:#10b981; margin-right:4px;"></span> Published</span>
-      <span><span style="display:inline-block; width:7px; height:7px; border-radius:50%; background:#f59e0b; margin-right:4px;"></span> Draft</span>
-      <span><span style="display:inline-block; width:7px; height:7px; border-radius:50%; background:#ef4444; margin-right:4px;"></span> Failed</span>
+      <span><span style="display:inline-block; width:8px; height:8px; border-radius:2px; background:#3b82f6; margin-right:4px;"></span> Scheduled</span>
+      <span><span style="display:inline-block; width:8px; height:8px; border-radius:2px; background:#10b981; margin-right:4px;"></span> Published</span>
+      <span><span style="display:inline-block; width:8px; height:8px; border-radius:2px; background:#f59e0b; margin-right:4px;"></span> Draft</span>
+      <span><span style="display:inline-block; width:8px; height:8px; border-radius:2px; background:#ef4444; margin-right:4px;"></span> Failed</span>
       <span style="color:#9ca3af;">- Drag draft/scheduled posts to reschedule</span>
     </div>
 
@@ -3239,13 +3261,13 @@ body {
         <h4 class="settings-section-title">Identity</h4>
         <p class="settings-section-desc">Your account details are managed by Clerk.</p>
         <div style="display:flex; align-items:center; gap:16px;">
-          <div style="width:48px; height:48px; border-radius:50%; background:#6366f1; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700;">
+          <div style="width:48px; height:48px; border-radius:10px; background:#6366f1; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
           </div>
           <div>
             <div style="font-weight:700; font-size:14px; color:#111827;">—</div>
             <div style="font-size:13px; color:#6b7280; margin:2px 0 6px;">enwongobassey1@gmail.com</div>
-            <span style="font-size:10.5px; font-weight:600; color:#6b7280; background:#f3f4f6; border:1px solid #e5e7eb; border-radius:99px; padding:3px 10px;">Managed by Clerk — edit at clerk.com</span>
+            <span style="font-size:10.5px; font-weight:600; color:#6b7280; background:#f3f4f6; border:1px solid #e5e7eb; border-radius:6px; padding:3px 10px;">Managed by Clerk — edit at clerk.com</span>
           </div>
         </div>
       </div>
@@ -3305,7 +3327,7 @@ body {
         <p class="settings-section-desc">Choose which events trigger an email to your inbox.</p>
         <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #f3f4f6;">
           <div style="display:flex; align-items:center; gap:12px;">
-            <div style="width:30px; height:30px; border-radius:50%; background:#ecfdf5; color:#10b981; display:flex; align-items:center; justify-content:center;">
+            <div style="width:30px; height:30px; border-radius:8px; background:#ecfdf5; color:#10b981; display:flex; align-items:center; justify-content:center;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </div>
             <div>
@@ -3318,7 +3340,7 @@ body {
 
         <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0 0;">
           <div style="display:flex; align-items:center; gap:12px;">
-            <div style="width:30px; height:30px; border-radius:50%; background:#fef2f2; color:#ef4444; display:flex; align-items:center; justify-content:center;">
+            <div style="width:30px; height:30px; border-radius:8px; background:#fef2f2; color:#ef4444; display:flex; align-items:center; justify-content:center;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
             </div>
             <div>
@@ -3336,7 +3358,7 @@ body {
         <p class="settings-section-desc">Periodic summaries of your content performance.</p>
         <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0;">
           <div style="display:flex; align-items:center; gap:12px;">
-            <div style="width:30px; height:30px; border-radius:50%; background:#f5f3ff; color:#8b5cf6; display:flex; align-items:center; justify-content:center;">
+            <div style="width:30px; height:30px; border-radius:8px; background:#f5f3ff; color:#8b5cf6; display:flex; align-items:center; justify-content:center;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
             </div>
             <div>
@@ -3431,7 +3453,8 @@ body {
       <div style="margin-bottom:12px;">
         <button type="button" onclick="const t = document.getElementById('composeTextarea'); t.value = '🚀 Excited to share our latest product updates! Unified social scheduling powered by Echo intelligence.'; t.focus(); const p = document.getElementById('composePreviewText'); if(p) p.innerText = t.value;" style="display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border:1px solid #ede9fe; background:#faf5ff; color:#8b5cf6; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer;">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
           </svg>
           Write with AI
         </button>
@@ -3447,7 +3470,7 @@ body {
       
       <div onclick="document.getElementById('composeFileInput').click();" style="border:1.5px dashed #e5e7eb; border-radius:12px; padding:28px 20px; text-align:center; background:#fafafa; cursor:pointer; transition:all 0.15s ease;">
         <input type="file" id="composeFileInput" style="display:none;" onchange="if(this.files.length) { document.getElementById('mediaFileName').innerText = 'Selected: ' + this.files[0].name; }" />
-        <div style="display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:50%; background:#f3f4f6; color:#9ca3af; margin-bottom:8px;">
+        <div style="display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:8px; background:#f3f4f6; color:#9ca3af; margin-bottom:8px;">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="17 8 12 3 7 8"></polyline>

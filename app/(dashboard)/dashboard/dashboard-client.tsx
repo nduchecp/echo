@@ -89,7 +89,7 @@ function StatusBadge({ status }: { status: string }) {
   const cfg = STATUS_CFG[status] ?? STATUS_CFG.DRAFT;
   const Icon = cfg.icon;
   return (
-    <span className={cn("inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-bold", cfg.badge)}>
+    <span className={cn("inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[10px] font-bold", cfg.badge)}>
       <Icon className="h-2.5 w-2.5" />
       {cfg.label}
     </span>
@@ -117,11 +117,10 @@ function StatCard({
       <div className="flex items-center justify-between">
         <p className="text-xs sm:text-sm font-medium text-zinc-500">{label}</p>
         <div className={cn(
-          "h-7 w-7 flex items-center justify-center shrink-0 border",
-          isCircle ? "rounded-full" : "rounded-lg",
+          "h-7 w-7 flex items-center justify-center shrink-0 border rounded-lg",
           bgColor
         )}>
-          <Icon className={cn("h-3.5 w-3.5", iconColor)} strokeWidth={isCircle ? 2.5 : 2} />
+          <Icon className={cn("h-3.5 w-3.5", iconColor)} strokeWidth={2} />
         </div>
       </div>
       <div className="mt-3">
@@ -239,7 +238,7 @@ function RecentPostsTable({
                       const cfg = PLATFORMS[p];
                       return (
                         <span key={p}
-                          className="text-[9px] font-bold px-1.5 py-0.5 rounded-full border"
+                          className="text-[9px] font-bold px-1.5 py-0.5 rounded-md border"
                           style={{ background: (cfg?.color ?? "#888") + "15", borderColor: (cfg?.color ?? "#888") + "40", color: cfg?.color ?? "#888" }}
                         >
                           {platformAbbr(p)}
@@ -368,7 +367,7 @@ function UpcomingSchedule({ posts }: { posts: UpcomingPost[] }) {
         <p className="text-xs text-zinc-300 mt-1 mb-3">Schedule a post to see it here.</p>
         <Link
           href="/compose"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-600 hover:text-violet-700 bg-violet-50 hover:bg-violet-100 border border-violet-200 rounded-full px-3 py-1.5 transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-600 hover:text-violet-700 bg-violet-50 hover:bg-violet-100 border border-violet-200 rounded-lg px-3 py-1.5 transition-colors"
         >
           <PenSquare className="h-3 w-3" />
           Schedule a post
@@ -403,7 +402,7 @@ function UpcomingSchedule({ posts }: { posts: UpcomingPost[] }) {
                     const cfg = PLATFORMS[p];
                     return (
                       <span key={p}
-                        className="text-[9px] font-bold px-1.5 py-0.5 rounded-full border"
+                        className="text-[9px] font-bold px-1.5 py-0.5 rounded-md border"
                         style={{ background: (cfg?.color ?? "#888") + "15", borderColor: (cfg?.color ?? "#888") + "40", color: cfg?.color ?? "#888" }}
                       >
                         {platformAbbr(p)}
@@ -448,7 +447,7 @@ export function DashboardClient({
       bgColor: "bg-emerald-50 border-emerald-100/70",
       trend: "All time",
       href: "/calendar",
-      isCircle: true,
+      isCircle: false,
     },
     {
       label: "Posts Scheduled",
@@ -520,15 +519,15 @@ export function DashboardClient({
             {/* Legend matching screenshot */}
             <div className="flex items-center gap-3 text-[11px] font-medium text-zinc-500">
               <span className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#8b5cf6] inline-block shrink-0" />
+                <span className="h-2 w-2 rounded-xs bg-[#8b5cf6] inline-block shrink-0" />
                 Total
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#10b981] inline-block shrink-0" />
+                <span className="h-2 w-2 rounded-xs bg-[#10b981] inline-block shrink-0" />
                 Published
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#ef4444] inline-block shrink-0" />
+                <span className="h-2 w-2 rounded-xs bg-[#ef4444] inline-block shrink-0" />
                 Failed
               </span>
             </div>

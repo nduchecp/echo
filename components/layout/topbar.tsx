@@ -46,12 +46,12 @@ export const Topbar = ({ onMenuOpen }: TopbarProps) => {
         <div className="flex items-center gap-3">
           <Link
             href="/compose"
-            className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 hover:from-indigo-600 hover:to-pink-600 text-white rounded-full px-3.5 py-1.5 shadow-sm transition-all duration-150 hover:opacity-95"
+            className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 hover:from-indigo-600 hover:to-pink-600 text-white rounded-lg px-3.5 py-1.5 shadow-sm transition-all duration-150 hover:opacity-95"
           >
             <PlusCircle className="h-3.5 w-3.5" />
             <span>New Post</span>
           </Link>
-          <div className="bg-white rounded-full border border-zinc-200/80 shadow-2xs">
+          <div className="bg-white rounded-lg border border-zinc-200/80 shadow-2xs">
             <ThemeToggle />
           </div>
           <div className="flex items-center justify-center">

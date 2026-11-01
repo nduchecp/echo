@@ -109,9 +109,6 @@ export function SidebarNav({ onNavigate }: SidebarNavProps) {
                   />
                 )}
                 {route.label}
-                {isActive && !isNavigating && (
-                  <span className="ml-auto h-1.5 w-1.5 rounded-full bg-violet-500" />
-                )}
               </button>
             );
           })}
