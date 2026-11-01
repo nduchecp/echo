@@ -455,75 +455,31 @@ export function AutoReplyClient({ rules: initialRules, accounts, plan, ruleLimit
   return (
     <div className="max-w-5xl mx-auto space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-8">
 
-      {/* Breadcrumb & Navigation */}
-      <div className="flex items-center justify-between text-xs font-semibold text-zinc-500">
-        <div className="flex items-center gap-2">
-          <Link href="/dashboard" className="hover:text-zinc-900 flex items-center gap-1 transition-colors">
-            <ArrowLeft className="h-3 w-3" />
-            <span>Dashboard</span>
-          </Link>
-          <span>/</span>
-          <Link href="/accounts" className="hover:text-zinc-900 transition-colors">
-            Accounts ({accounts.length})
-          </Link>
-          <span>/</span>
-          <Link href="/compose" className="hover:text-zinc-900 transition-colors">
-            Compose
-          </Link>
-        </div>
-      </div>
-
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-extrabold tracking-tight text-zinc-900 flex items-center gap-2">
-            <MessageSquareReply className="h-8 w-8 text-emerald-500" />
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 flex items-center gap-2.5">
+            <div className="h-8 w-8 rounded-lg border border-emerald-200 bg-emerald-50 flex items-center justify-center shrink-0">
+              <MessageSquareReply className="h-5 w-5 text-emerald-600" />
+            </div>
             Auto-Reply
           </h2>
           <p className="text-zinc-500 mt-1 text-sm">
             Automatically reply to comments based on keyword triggers or AI-generated responses.
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <Link
-            href="/accounts"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-zinc-700 bg-white border border-zinc-200 rounded-lg hover:bg-zinc-50 transition-colors"
-          >
-            Manage Accounts ({accounts.length})
-          </Link>
-        </div>
       </div>
 
-      {/* Warning if no accounts connected */}
-      {accounts.length === 0 && (
-        <div className="flex items-start justify-between gap-3 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3">
-          <div>
-            <p className="text-sm font-semibold text-blue-900">No social accounts connected</p>
-            <p className="text-xs text-blue-700 mt-0.5">
-              Connect a social account to attach auto-reply rules to your active channels.
-            </p>
-          </div>
-          <Link
-            href="/accounts"
-            className="inline-flex items-center gap-1 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shrink-0 transition-colors"
-          >
-            Connect Channels
-          </Link>
+      {/* Plan upgrade warning matching screenshot */}
+      <div className="flex items-start gap-3 rounded-xl border border-amber-200/90 bg-[#fffbeb] px-4 py-3">
+        <AlertTriangle className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
+        <div>
+          <p className="text-xs font-bold text-amber-900">Auto-Reply requires a Pro plan</p>
+          <p className="text-xs text-amber-700 mt-0.5">
+            Upgrade to Pro to create up to 5 auto-reply rules, or Business for unlimited.
+          </p>
         </div>
-      )}
-
-      {/* Plan upgrade warning */}
-      {ruleLimit === 0 && (
-        <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3">
-          <AlertTriangle className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
-          <div>
-            <p className="text-sm font-semibold text-amber-800">Auto-Reply requires a Pro plan</p>
-            <p className="text-xs text-amber-700 mt-0.5">
-              Upgrade to Pro to create up to 5 auto-reply rules, or Business for unlimited.
-            </p>
-          </div>
-        </div>
-      )}
+      </div>
 
       {/* Actions bar */}
       <div className="flex items-center justify-between gap-4 flex-wrap">
@@ -534,7 +490,7 @@ export function AutoReplyClient({ rules: initialRules, accounts, plan, ruleLimit
         </p>
         <Button
           size="sm"
-          className="bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold h-9 gap-1.5"
+          className="bg-[#8b5cf6] hover:bg-[#7c3aed] text-white text-xs font-semibold h-9 rounded-lg gap-1.5 px-4 shadow-xs"
           onClick={openCreate}
           disabled={atLimit}
         >
@@ -545,9 +501,11 @@ export function AutoReplyClient({ rules: initialRules, accounts, plan, ruleLimit
 
       {/* Rules table */}
       {rules.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-16 rounded-xl border border-dashed border-zinc-300 bg-zinc-50/50 text-center">
-          <MessageSquareReply className="h-10 w-10 text-zinc-300 mb-3" />
-          <p className="text-sm font-semibold text-zinc-500">No auto-reply rules yet</p>
+        <div className="flex flex-col items-center justify-center py-20 rounded-2xl border border-dashed border-zinc-200/90 bg-white shadow-2xs text-center">
+          <div className="h-12 w-12 rounded-xl bg-zinc-50 border border-zinc-100 flex items-center justify-center mb-3">
+            <MessageSquareReply className="h-6 w-6 text-zinc-300 stroke-[1.75]" />
+          </div>
+          <p className="text-sm font-semibold text-zinc-600">No auto-reply rules yet</p>
           <p className="text-xs text-zinc-400 mt-1">Create a rule to start automatically replying to comments.</p>
         </div>
       ) : (

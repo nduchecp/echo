@@ -1057,24 +1057,6 @@ export function CalendarClient({ initialPosts, connectedAccounts }: CalendarClie
   return (
     <div className="flex flex-col min-h-full animate-in fade-in slide-in-from-bottom-4 duration-500 space-y-4 pb-8">
 
-      {/* ── Breadcrumb & Quick Links ── */}
-      <div className="flex items-center justify-between text-xs font-semibold text-zinc-500">
-        <div className="flex items-center gap-2">
-          <Link href="/dashboard" className="hover:text-zinc-900 flex items-center gap-1 transition-colors">
-            <ArrowLeft className="h-3 w-3" />
-            <span>Dashboard</span>
-          </Link>
-          <span>/</span>
-          <Link href="/compose" className="hover:text-zinc-900 transition-colors">
-            Compose
-          </Link>
-          <span>/</span>
-          <Link href="/accounts" className="hover:text-zinc-900 transition-colors">
-            Accounts ({connectedAccounts.length})
-          </Link>
-        </div>
-      </div>
-
       {/* ── Page header ── */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>

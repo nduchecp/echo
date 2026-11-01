@@ -18,10 +18,10 @@ import { cn } from "@/lib/utils";
 
 const routes = [
   { label: "Dashboard",  icon: LayoutDashboard,   href: "/dashboard",  color: "text-sky-500" },
-  { label: "Calendar",   icon: Calendar,           href: "/calendar",   color: "text-zinc-400" },
-  { label: "Auto-Reply", icon: MessageSquareReply, href: "/auto-reply", color: "text-zinc-400" },
-  { label: "Accounts",   icon: Users,              href: "/accounts",   color: "text-zinc-400" },
-  { label: "Settings",   icon: Settings,           href: "/settings",   color: "text-zinc-400" },
+  { label: "Calendar",   icon: Calendar,           href: "/calendar",   color: "text-pink-500" },
+  { label: "Auto-Reply", icon: MessageSquareReply, href: "/auto-reply", color: "text-emerald-500" },
+  { label: "Accounts",   icon: Users,              href: "/accounts",   color: "text-emerald-500" },
+  { label: "Settings",   icon: Settings,           href: "/settings",   color: "text-zinc-600" },
 ];
 
 interface SidebarNavProps {

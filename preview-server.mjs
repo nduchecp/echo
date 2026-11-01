@@ -812,6 +812,369 @@ footer {
   .marquee-track { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* Subroute screens styling */
+.screen-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.screen-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.screen-header-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.screen-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.screen-subtitle {
+  font-size: 13px;
+  color: #6b7280;
+  margin-top: 3px;
+}
+
+/* Tabs */
+.view-tabs-bar {
+  display: inline-flex;
+  gap: 4px;
+  background: #f3f4f6;
+  padding: 4px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+.view-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #6b7280;
+  text-decoration: none;
+}
+.view-tab-btn.active {
+  background: #ffffff;
+  color: #7c3aed;
+  border-color: #e5e7eb;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+
+/* Calendar month grid */
+.cal-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1px solid #eef0f5;
+  border-radius: 14px;
+  padding: 10px 16px;
+  margin-bottom: 12px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cal-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cal-btn {
+  height: 32px;
+  padding: 0 12px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.cal-period-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111827;
+  margin-left: 4px;
+}
+.cal-view-modes {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: #f3f4f6;
+  padding: 3px;
+  border-radius: 8px;
+}
+.cal-view-btn {
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.cal-view-btn.active {
+  background: #ffffff;
+  color: #7c3aed;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+
+.cal-filters-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid #eef0f5;
+  border-radius: 14px;
+  padding: 10px 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.filter-chip {
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #4b5563;
+  cursor: pointer;
+}
+.filter-chip:hover {
+  background: #f9fafb;
+}
+
+.cal-month-table {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #eef0f5;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-bottom: 1px solid #eef0f5;
+  background: #fafafa;
+}
+.cal-weekday {
+  padding: 12px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #9ca3af;
+  letter-spacing: 0.05em;
+}
+.cal-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.cal-cell {
+  min-height: 85px;
+  border-right: 1px solid #f3f4f6;
+  border-bottom: 1px solid #f3f4f6;
+  padding: 8px;
+  position: relative;
+}
+.cal-cell:nth-child(7n) {
+  border-right: 0;
+}
+.cal-num {
+  font-size: 11px;
+  font-weight: 600;
+  color: #4b5563;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+}
+.cal-num.today {
+  background: #8b5cf6;
+  color: #ffffff;
+  border-radius: 50%;
+}
+.cal-num.muted {
+  color: #d1d5db;
+}
+
+.cal-legend-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #6b7280;
+  flex-wrap: wrap;
+  padding: 4px 2px;
+}
+
+/* Auto-Reply styles */
+.yellow-banner {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 14px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.yellow-banner-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #92400e;
+}
+.yellow-banner-sub {
+  font-size: 12px;
+  color: #b45309;
+  margin-top: 2px;
+}
+.dashed-empty-card {
+  background: #ffffff;
+  border: 1.5px dashed #e5e7eb;
+  border-radius: 16px;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+}
+
+/* Accounts Grid */
+.accounts-grid-3x3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+@media (max-width: 1024px) {
+  .accounts-grid-3x3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .accounts-grid-3x3 { grid-template-columns: 1fr; }
+}
+.account-card-box {
+  background: #ffffff;
+  border: 1px solid #eef0f5;
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+.account-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.account-badge-inactive {
+  font-size: 10px;
+  font-weight: 600;
+  color: #111827;
+  border: 1px solid #e5e7eb;
+  border-radius: 99px;
+  padding: 3px 10px;
+  background: #ffffff;
+}
+.btn-connect-black {
+  width: 100%;
+  height: 38px;
+  background: #ffffff;
+  border: 1px solid #111827;
+  color: #111827;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.btn-connect-black:hover {
+  background: #f9fafb;
+}
+
+/* Settings Styles */
+.settings-section-card {
+  background: #ffffff;
+  border: 1px solid #eef0f5;
+  border-radius: 16px;
+  padding: 22px 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+.settings-section-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #111827;
+}
+.settings-section-desc {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 2px;
+  margin-bottom: 18px;
+}
+.toggle-switch-ui {
+  width: 38px;
+  height: 22px;
+  background: #111827;
+  border-radius: 99px;
+  position: relative;
+  cursor: pointer;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.toggle-switch-ui::after {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background: #ffffff;
+  border-radius: 50%;
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  transition: all 0.2s;
+}
+.toggle-switch-ui.off {
+  background: #e5e7eb;
+}
+.toggle-switch-ui.off::after {
+  right: auto;
+  left: 3px;
+}
+
 </style>
 </head>
 <body>
@@ -1738,7 +2101,7 @@ function getDashboardHtml(activeRoute = 'dashboard') {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dashboard – Echo</title>
+<title>Echo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -2140,7 +2503,7 @@ body {
       </a>
 
       <a class="sidebar-link ${activeRoute === 'calendar' ? 'active' : ''}" href="/calendar">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${activeRoute === 'calendar' ? '#38bdf8' : '#6b7280'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${activeRoute === 'calendar' ? '#ec4899' : '#6b7280'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
           <line x1="16" y1="2" x2="16" y2="6"></line>
           <line x1="8" y1="2" x2="8" y2="6"></line>
@@ -2151,7 +2514,7 @@ body {
       </a>
 
       <a class="sidebar-link ${activeRoute === 'auto-reply' ? 'active' : ''}" href="/auto-reply">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${activeRoute === 'auto-reply' ? '#38bdf8' : '#6b7280'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${activeRoute === 'auto-reply' ? '#10b981' : '#6b7280'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
           <path d="M10 8l-3 3 3 3"></path>
           <path d="M7 11h7a2 2 0 0 1 2 2v1"></path>
@@ -2161,7 +2524,7 @@ body {
       </a>
 
       <a class="sidebar-link ${activeRoute === 'accounts' ? 'active' : ''}" href="/accounts">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${activeRoute === 'accounts' ? '#38bdf8' : '#6b7280'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${activeRoute === 'accounts' ? '#10b981' : '#6b7280'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
           <circle cx="9" cy="7" r="4"></circle>
           <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
@@ -2172,7 +2535,7 @@ body {
       </a>
 
       <a class="sidebar-link ${activeRoute === 'settings' ? 'active' : ''}" href="/settings">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${activeRoute === 'settings' ? '#38bdf8' : '#6b7280'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${activeRoute === 'settings' ? '#6b7280' : '#6b7280'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="3"></circle>
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
         </svg>
@@ -2357,22 +2720,603 @@ body {
         <p class="empty-state-sub">Create your first post to get started.</p>
       </div>
     </div>
-    ` : activeRoute === 'compose' ? `
-    <div class="breadcrumb">
-      <a href="/dashboard">← Back to Dashboard</a>
-      <span>/</span>
-      <span>Compose Post</span>
+    ` : activeRoute === 'calendar' ? `
+    <!-- Content Calendar matching Image 1 -->
+    <div class="screen-header">
+      <div class="screen-header-left">
+        <div class="screen-header-icon" style="background:#f5f3ff; color:#8b5cf6; border:1px solid #ede9fe;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </div>
+        <div>
+          <h2 class="screen-title">Content Calendar</h2>
+          <p class="screen-subtitle">Visualize, manage, and schedule your posts across all platforms.</p>
+        </div>
+      </div>
+      <a href="/compose" class="btn-topbar-new" style="display:inline-flex;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="16"></line>
+          <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <span>New Post</span>
+      </a>
     </div>
 
-    <div class="subroute-box">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px;">
-        <div>
-          <h2 style="font-size:18px; font-weight:700;">Create &amp; Distribute Content</h2>
-          <p style="color:#6b7280; font-size:13.5px; margin-top:2px;">Draft your post once. Echo optimizes the caption and formatting for all target platforms.</p>
-        </div>
-        <a href="/accounts" style="font-size:12px; color:#7c3aed; font-weight:600; text-decoration:none;">+ Link Channels</a>
+    <!-- View toggle tabs -->
+    <div class="view-tabs-bar">
+      <button class="view-tab-btn active">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        Calendar View
+      </button>
+      <button class="view-tab-btn" onclick="alert('Post view toggled');">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        Post View
+      </button>
+    </div>
+
+    <!-- Calendar Toolbar -->
+    <div class="cal-toolbar">
+      <div class="cal-nav">
+        <button class="cal-btn">&lt;</button>
+        <button class="cal-btn">Today</button>
+        <button class="cal-btn">&gt;</button>
+        <span class="cal-period-title">November 2026</span>
       </div>
 
+      <div class="cal-view-modes">
+        <button class="cal-view-btn active">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          Month
+        </button>
+        <button class="cal-view-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          Week
+        </button>
+        <button class="cal-view-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          Day
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="cal-filters-bar">
+      <span style="font-size:11px; font-weight:700; color:#9ca3af; display:inline-flex; align-items:center; gap:4px; margin-right:4px;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+        </svg>
+        Filter
+      </span>
+      <span class="filter-chip">Scheduled</span>
+      <span class="filter-chip">Published</span>
+      <span class="filter-chip">Draft</span>
+      <span class="filter-chip">Failed</span>
+    </div>
+
+    <!-- Month Table Grid -->
+    <div class="cal-month-table">
+      <div class="cal-weekdays">
+        <div class="cal-weekday">SUN</div>
+        <div class="cal-weekday">MON</div>
+        <div class="cal-weekday">TUE</div>
+        <div class="cal-weekday">WED</div>
+        <div class="cal-weekday">THU</div>
+        <div class="cal-weekday">FRI</div>
+        <div class="cal-weekday">SAT</div>
+      </div>
+      <div class="cal-days-grid">
+        <!-- Week 1: 1 to 7 -->
+        <div class="cal-cell"><span class="cal-num today">1</span></div>
+        <div class="cal-cell"><span class="cal-num">2</span></div>
+        <div class="cal-cell"><span class="cal-num">3</span></div>
+        <div class="cal-cell"><span class="cal-num">4</span></div>
+        <div class="cal-cell"><span class="cal-num">5</span></div>
+        <div class="cal-cell"><span class="cal-num">6</span></div>
+        <div class="cal-cell"><span class="cal-num">7</span></div>
+
+        <!-- Week 2: 8 to 14 -->
+        <div class="cal-cell"><span class="cal-num">8</span></div>
+        <div class="cal-cell"><span class="cal-num">9</span></div>
+        <div class="cal-cell"><span class="cal-num">10</span></div>
+        <div class="cal-cell"><span class="cal-num">11</span></div>
+        <div class="cal-cell"><span class="cal-num">12</span></div>
+        <div class="cal-cell"><span class="cal-num">13</span></div>
+        <div class="cal-cell"><span class="cal-num">14</span></div>
+
+        <!-- Week 3: 15 to 21 -->
+        <div class="cal-cell"><span class="cal-num">15</span></div>
+        <div class="cal-cell"><span class="cal-num">16</span></div>
+        <div class="cal-cell"><span class="cal-num">17</span></div>
+        <div class="cal-cell"><span class="cal-num">18</span></div>
+        <div class="cal-cell"><span class="cal-num">19</span></div>
+        <div class="cal-cell"><span class="cal-num">20</span></div>
+        <div class="cal-cell"><span class="cal-num">21</span></div>
+
+        <!-- Week 4: 22 to 28 -->
+        <div class="cal-cell"><span class="cal-num">22</span></div>
+        <div class="cal-cell"><span class="cal-num">23</span></div>
+        <div class="cal-cell"><span class="cal-num">24</span></div>
+        <div class="cal-cell"><span class="cal-num">25</span></div>
+        <div class="cal-cell"><span class="cal-num">26</span></div>
+        <div class="cal-cell"><span class="cal-num">27</span></div>
+        <div class="cal-cell"><span class="cal-num">28</span></div>
+
+        <!-- Week 5: 29, 30 and next month 1,2,3,4,5 -->
+        <div class="cal-cell"><span class="cal-num">29</span></div>
+        <div class="cal-cell"><span class="cal-num">30</span></div>
+        <div class="cal-cell"><span class="cal-num muted">1</span></div>
+        <div class="cal-cell"><span class="cal-num muted">2</span></div>
+        <div class="cal-cell"><span class="cal-num muted">3</span></div>
+        <div class="cal-cell"><span class="cal-num muted">4</span></div>
+        <div class="cal-cell"><span class="cal-num muted">5</span></div>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="cal-legend-bar">
+      <span><span style="display:inline-block; width:7px; height:7px; border-radius:50%; background:#3b82f6; margin-right:4px;"></span> Scheduled</span>
+      <span><span style="display:inline-block; width:7px; height:7px; border-radius:50%; background:#10b981; margin-right:4px;"></span> Published</span>
+      <span><span style="display:inline-block; width:7px; height:7px; border-radius:50%; background:#f59e0b; margin-right:4px;"></span> Draft</span>
+      <span><span style="display:inline-block; width:7px; height:7px; border-radius:50%; background:#ef4444; margin-right:4px;"></span> Failed</span>
+      <span style="color:#9ca3af;">- Drag draft/scheduled posts to reschedule</span>
+    </div>
+
+    ` : activeRoute === 'auto-reply' ? `
+    <!-- Auto-Reply matching Image 2 -->
+    <div class="screen-header">
+      <div class="screen-header-left">
+        <div class="screen-header-icon" style="background:#ecfdf5; color:#10b981; border:1px solid #d1fae5;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            <path d="M10 8l-3 3 3 3"></path>
+            <path d="M7 11h7a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </div>
+        <div>
+          <h2 class="screen-title">Auto-Reply</h2>
+          <p class="screen-subtitle">Automatically reply to comments based on keyword triggers or AI-generated responses.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Yellow Plan Upgrade Banner -->
+    <div class="yellow-banner">
+      <span style="font-size:16px;">⚠️</span>
+      <div>
+        <p class="yellow-banner-title">Auto-Reply requires a Pro plan</p>
+        <p class="yellow-banner-sub">Upgrade to Pro to create up to 5 auto-reply rules, or Business for unlimited.</p>
+      </div>
+    </div>
+
+    <!-- Rules counter and Create Rule button -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+      <span style="font-size:13px; color:#6b7280;">0 / 0 (upgrade required) rules</span>
+      <button onclick="alert('Upgrade to Pro to create rules');" style="padding:8px 16px; background:#8b5cf6; color:#fff; border:0; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+        + Create Rule
+      </button>
+    </div>
+
+    <!-- Dashed Empty State Card -->
+    <div class="dashed-empty-card">
+      <div style="width:44px; height:44px; border-radius:12px; background:#f9fafb; border:1px solid #e5e7eb; display:flex; align-items:center; justify-content:center; margin-bottom:12px;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          <path d="M10 8l-3 3 3 3"></path>
+          <path d="M7 11h7a2 2 0 0 1 2 2v1"></path>
+        </svg>
+      </div>
+      <p style="font-size:14px; font-weight:600; color:#4b5563; margin:0;">No auto-reply rules yet</p>
+      <p style="font-size:12px; color:#9ca3af; margin:3px 0 0;">Create a rule to start automatically replying to comments.</p>
+    </div>
+
+    ` : activeRoute === 'accounts' ? `
+    <!-- Connected Accounts matching Image 3 -->
+    <div class="screen-header">
+      <div class="screen-header-left">
+        <div class="screen-header-icon" style="background:#f5f3ff; color:#8b5cf6; border:1px solid #ede9fe;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+        </div>
+        <div>
+          <h2 class="screen-title">Connected Accounts</h2>
+          <p class="screen-subtitle">Link and manage your brand's social media platforms to schedule and automate posts.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3x3 Platforms Grid -->
+    <div class="accounts-grid-3x3">
+      <!-- 1. Instagram -->
+      <div class="account-card-box">
+        <div class="account-top">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="width:38px; height:38px; border-radius:10px; border:1px solid #fce7f3; background:#fdf2f8; color:#db2777; display:flex; align-items:center; justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </div>
+            <div>
+              <h4 style="font-size:14px; font-weight:700; margin:0;">Instagram</h4>
+              <span style="font-size:9.5px; font-weight:700; color:#9ca3af; text-transform:uppercase;">SOCIAL SYNC</span>
+            </div>
+          </div>
+          <span class="account-badge-inactive">Inactive</span>
+        </div>
+        <p style="text-align:center; font-size:12.5px; color:#6b7280; margin:16px 0 22px;">No connected profiles.</p>
+        <button class="btn-connect-black" onclick="alert('Connect Instagram opened');">+ Connect Instagram</button>
+      </div>
+
+      <!-- 2. YouTube -->
+      <div class="account-card-box">
+        <div class="account-top">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="width:38px; height:38px; border-radius:10px; border:1px solid #fee2e2; background:#fef2f2; color:#ef4444; display:flex; align-items:center; justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+            </div>
+            <div>
+              <h4 style="font-size:14px; font-weight:700; margin:0;">YouTube</h4>
+              <span style="font-size:9.5px; font-weight:700; color:#9ca3af; text-transform:uppercase;">SOCIAL SYNC</span>
+            </div>
+          </div>
+          <span class="account-badge-inactive">Inactive</span>
+        </div>
+        <p style="text-align:center; font-size:12.5px; color:#6b7280; margin:16px 0 22px;">No connected profiles.</p>
+        <button class="btn-connect-black" onclick="alert('Connect YouTube opened');">+ Connect YouTube</button>
+      </div>
+
+      <!-- 3. TikTok -->
+      <div class="account-card-box">
+        <div class="account-top">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="width:38px; height:38px; border-radius:10px; border:1px solid #e5e7eb; background:#f9fafb; color:#111827; display:flex; align-items:center; justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.02 1.58 4.23.95 1.2 2.27 2.04 3.75 2.4v3.92c-1.36-.02-2.71-.33-3.95-1-.95-.51-1.79-1.2-2.48-2.04v7.5c0 1.2-.23 2.39-.69 3.5-.46 1.12-1.12 2.12-1.95 2.95-.83.83-1.83 1.49-2.95 1.95-1.12.46-2.3.69-3.5.69-1.2 0-2.39-.23-3.5-.69-1.12-.46-2.12-1.12-2.95-1.95-.83-.83-1.49-1.83-1.95-2.95C.23 16.39 0 15.2 0 14c0-1.2.23-2.39.69-3.5.46-1.12 1.12-2.12 1.95-2.95.83-.83 1.83-1.49 2.95-1.95 1.12-.46 2.3-.69 3.5-.69.4 0 .8.03 1.2.08v3.9c-.4-.06-.8-.08-1.2-.08-.6 0-1.19.12-1.75.34-.56.23-1.06.56-1.48.98-.42.42-.75.92-.98 1.48C4.12 12.81 4 13.4 4 14c0 .6.12 1.19.34 1.75.23.56.56 1.06.98 1.48.42.42.92.75 1.48.98.56.22 1.15.34 1.75.34.6 0 1.19-.12 1.75-.34.56-.23 1.06-.56 1.48-.98.42-.42.75-.92.98-1.48.22-.56.34-1.15.34-1.75V0h.4z"/></svg>
+            </div>
+            <div>
+              <h4 style="font-size:14px; font-weight:700; margin:0;">TikTok</h4>
+              <span style="font-size:9.5px; font-weight:700; color:#9ca3af; text-transform:uppercase;">SOCIAL SYNC</span>
+            </div>
+          </div>
+          <span class="account-badge-inactive">Inactive</span>
+        </div>
+        <p style="text-align:center; font-size:12.5px; color:#6b7280; margin:16px 0 22px;">No connected profiles.</p>
+        <button class="btn-connect-black" onclick="alert('Connect TikTok opened');">+ Connect TikTok</button>
+      </div>
+
+      <!-- 4. Facebook -->
+      <div class="account-card-box">
+        <div class="account-top">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="width:38px; height:38px; border-radius:10px; border:1px solid #dbeafe; background:#eff6ff; color:#2563eb; display:flex; align-items:center; justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </div>
+            <div>
+              <h4 style="font-size:14px; font-weight:700; margin:0;">Facebook</h4>
+              <span style="font-size:9.5px; font-weight:700; color:#9ca3af; text-transform:uppercase;">SOCIAL SYNC</span>
+            </div>
+          </div>
+          <span class="account-badge-inactive">Inactive</span>
+        </div>
+        <p style="text-align:center; font-size:12.5px; color:#6b7280; margin:16px 0 22px;">No connected profiles.</p>
+        <button class="btn-connect-black" onclick="alert('Connect Facebook opened');">+ Connect Facebook</button>
+      </div>
+
+      <!-- 5. LinkedIn -->
+      <div class="account-card-box">
+        <div class="account-top">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="width:38px; height:38px; border-radius:10px; border:1px solid #dbeafe; background:#eff6ff; color:#0284c7; display:flex; align-items:center; justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            </div>
+            <div>
+              <h4 style="font-size:14px; font-weight:700; margin:0;">LinkedIn</h4>
+              <span style="font-size:9.5px; font-weight:700; color:#9ca3af; text-transform:uppercase;">SOCIAL SYNC</span>
+            </div>
+          </div>
+          <span class="account-badge-inactive">Inactive</span>
+        </div>
+        <p style="text-align:center; font-size:12.5px; color:#6b7280; margin:16px 0 22px;">No connected profiles.</p>
+        <button class="btn-connect-black" onclick="alert('Connect LinkedIn opened');">+ Connect LinkedIn</button>
+      </div>
+
+      <!-- 6. Pinterest -->
+      <div class="account-card-box">
+        <div class="account-top">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="width:38px; height:38px; border-radius:10px; border:1px solid #fee2e2; background:#fef2f2; color:#dc2626; display:flex; align-items:center; justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </div>
+            <div>
+              <h4 style="font-size:14px; font-weight:700; margin:0;">Pinterest</h4>
+              <span style="font-size:9.5px; font-weight:700; color:#9ca3af; text-transform:uppercase;">SOCIAL SYNC</span>
+            </div>
+          </div>
+          <span class="account-badge-inactive">Inactive</span>
+        </div>
+        <p style="text-align:center; font-size:12.5px; color:#6b7280; margin:16px 0 22px;">No connected profiles.</p>
+        <button class="btn-connect-black" onclick="alert('Connect Pinterest opened');">+ Connect Pinterest</button>
+      </div>
+
+      <!-- 7. Discord -->
+      <div class="account-card-box">
+        <div class="account-top">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="width:38px; height:38px; border-radius:10px; border:1px solid #ede9fe; background:#f5f3ff; color:#6366f1; display:flex; align-items:center; justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18"></path><path d="M6 6l12 12"></path></svg>
+            </div>
+            <div>
+              <h4 style="font-size:14px; font-weight:700; margin:0;">Discord</h4>
+              <span style="font-size:9.5px; font-weight:700; color:#9ca3af; text-transform:uppercase;">MESSAGING</span>
+            </div>
+          </div>
+          <span class="account-badge-inactive">Inactive</span>
+        </div>
+        <p style="text-align:center; font-size:12.5px; color:#6b7280; margin:16px 0 22px;">No connected profiles.</p>
+        <button class="btn-connect-black" onclick="alert('Connect Discord opened');">+ Connect Discord</button>
+      </div>
+
+      <!-- 8. Twitter/X -->
+      <div class="account-card-box">
+        <div class="account-top">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="width:38px; height:38px; border-radius:10px; border:1px solid #e0f2fe; background:#f0f9ff; color:#0284c7; display:flex; align-items:center; justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+            </div>
+            <div>
+              <h4 style="font-size:14px; font-weight:700; margin:0;">Twitter/X</h4>
+              <span style="font-size:9.5px; font-weight:700; color:#9ca3af; text-transform:uppercase;">MICROBLOG</span>
+            </div>
+          </div>
+          <span class="account-badge-inactive">Inactive</span>
+        </div>
+        <p style="text-align:center; font-size:12.5px; color:#6b7280; margin:16px 0 22px;">No connected profiles.</p>
+        <button class="btn-connect-black" onclick="alert('Connect Twitter/X opened');">+ Connect Twitter/X</button>
+      </div>
+
+      <!-- 9. Slack -->
+      <div class="account-card-box">
+        <div class="account-top">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="width:38px; height:38px; border-radius:10px; border:1px solid #f3e8ff; background:#faf5ff; color:#9333ea; display:flex; align-items:center; justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            </div>
+            <div>
+              <h4 style="font-size:14px; font-weight:700; margin:0;">Slack</h4>
+              <span style="font-size:9.5px; font-weight:700; color:#9ca3af; text-transform:uppercase;">MESSAGING</span>
+            </div>
+          </div>
+          <span class="account-badge-inactive">Inactive</span>
+        </div>
+        <p style="text-align:center; font-size:12.5px; color:#6b7280; margin:16px 0 22px;">No connected profiles.</p>
+        <button class="btn-connect-black" onclick="alert('Connect Slack opened');">+ Connect Slack</button>
+      </div>
+    </div>
+
+    ` : activeRoute === 'settings' ? `
+    <!-- Settings matching Images 4 & 5 -->
+    <div class="screen-header">
+      <div class="screen-header-left">
+        <div class="screen-header-icon" style="background:#f5f3ff; color:#8b5cf6; border:1px solid #ede9fe;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </div>
+        <div>
+          <h2 class="screen-title">Settings</h2>
+          <p class="screen-subtitle">Manage your profile, notifications, and account preferences.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Tabs -->
+    <div class="view-tabs-bar" style="margin-bottom:20px;">
+      <button id="tabBtnProfile" class="view-tab-btn active" onclick="switchSettingsTab('profile')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        Profile
+      </button>
+      <button id="tabBtnNotifications" class="view-tab-btn" onclick="switchSettingsTab('notifications')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+        Notifications
+      </button>
+      <button id="tabBtnDanger" class="view-tab-btn" onclick="switchSettingsTab('danger')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        Danger Zone
+      </button>
+    </div>
+
+    <!-- Tab View: Profile (Image 4) -->
+    <div id="settingsProfileView">
+      <!-- 1. Identity -->
+      <div class="settings-section-card">
+        <h4 class="settings-section-title">Identity</h4>
+        <p class="settings-section-desc">Your account details are managed by Clerk.</p>
+        <div style="display:flex; align-items:center; gap:16px;">
+          <div style="width:48px; height:48px; border-radius:50%; background:#6366f1; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </div>
+          <div>
+            <div style="font-weight:700; font-size:14px; color:#111827;">—</div>
+            <div style="font-size:13px; color:#6b7280; margin:2px 0 6px;">enwongobassey1@gmail.com</div>
+            <span style="font-size:10.5px; font-weight:600; color:#6b7280; background:#f3f4f6; border:1px solid #e5e7eb; border-radius:99px; padding:3px 10px;">Managed by Clerk — edit at clerk.com</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Timezone -->
+      <div class="settings-section-card">
+        <h4 class="settings-section-title">Timezone</h4>
+        <p class="settings-section-desc">Used to display scheduled post times in your local time.</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:16px;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="width:34px; height:34px; border-radius:8px; background:#f5f3ff; color:#8b5cf6; display:flex; align-items:center; justify-content:center;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            </div>
+            <div>
+              <p style="font-size:13.5px; font-weight:600; margin:0; color:#111827;">Timezone</p>
+              <p style="font-size:11.5px; color:#6b7280; margin:2px 0 0;">Affects how scheduled times are displayed</p>
+            </div>
+          </div>
+          <select style="border:1px solid #e5e7eb; border-radius:8px; padding:8px 14px; font-size:13px; font-family:inherit; background:#ffffff; outline:none; min-width:140px;">
+            <option>UTC</option>
+            <option>Eastern Time (ET)</option>
+            <option>Central Time (CT)</option>
+            <option>Pacific Time (PT)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 3. Language -->
+      <div class="settings-section-card">
+        <h4 class="settings-section-title">Language</h4>
+        <p class="settings-section-desc">Interface language preference.</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:16px;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="width:34px; height:34px; border-radius:8px; background:#f0f9ff; color:#0284c7; display:flex; align-items:center; justify-content:center;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+            </div>
+            <div>
+              <p style="font-size:13.5px; font-weight:600; margin:0; color:#111827;">Language</p>
+              <p style="font-size:11.5px; color:#6b7280; margin:2px 0 0;">Display language for the interface</p>
+            </div>
+          </div>
+          <select style="border:1px solid #e5e7eb; border-radius:8px; padding:8px 14px; font-size:13px; font-family:inherit; background:#ffffff; outline:none; min-width:140px;">
+            <option>en</option>
+            <option>es</option>
+            <option>fr</option>
+            <option>de</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab View: Notifications (Image 5) -->
+    <div id="settingsNotificationsView" style="display:none;">
+      <!-- 1. Email Notifications -->
+      <div class="settings-section-card">
+        <h4 class="settings-section-title">Email Notifications</h4>
+        <p class="settings-section-desc">Choose which events trigger an email to your inbox.</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #f3f4f6;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="width:30px; height:30px; border-radius:50%; background:#ecfdf5; color:#10b981; display:flex; align-items:center; justify-content:center;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <div>
+              <p style="font-size:13.5px; font-weight:600; margin:0; color:#111827;">Post Published</p>
+              <p style="font-size:11.5px; color:#6b7280; margin:2px 0 0;">Get notified when a post is successfully published</p>
+            </div>
+          </div>
+          <span class="toggle-switch-ui" onclick="this.classList.toggle('off')"></span>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0 0;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="width:30px; height:30px; border-radius:50%; background:#fef2f2; color:#ef4444; display:flex; align-items:center; justify-content:center;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            </div>
+            <div>
+              <p style="font-size:13.5px; font-weight:600; margin:0; color:#111827;">Post Failed</p>
+              <p style="font-size:11.5px; color:#6b7280; margin:2px 0 0;">Get notified when a post fails to publish on any platform</p>
+            </div>
+          </div>
+          <span class="toggle-switch-ui" onclick="this.classList.toggle('off')"></span>
+        </div>
+      </div>
+
+      <!-- 2. Digest & Reports -->
+      <div class="settings-section-card">
+        <h4 class="settings-section-title">Digest &amp; Reports</h4>
+        <p class="settings-section-desc">Periodic summaries of your content performance.</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="width:30px; height:30px; border-radius:50%; background:#f5f3ff; color:#8b5cf6; display:flex; align-items:center; justify-content:center;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            </div>
+            <div>
+              <p style="font-size:13.5px; font-weight:600; margin:0; color:#111827;">Weekly Analytics Digest</p>
+              <p style="font-size:11.5px; color:#6b7280; margin:2px 0 0;">Receive a weekly email summary of your post performance</p>
+            </div>
+          </div>
+          <span class="toggle-switch-ui off" onclick="this.classList.toggle('off')"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab View: Danger Zone -->
+    <div id="settingsDangerView" style="display:none;">
+      <div class="settings-section-card" style="border-color:#fee2e2;">
+        <h4 class="settings-section-title" style="color:#dc2626;">Danger Zone</h4>
+        <p class="settings-section-desc" style="color:#ef4444;">These actions are permanent and cannot be undone.</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;">
+          <div>
+            <p style="font-weight:700; font-size:13.5px; margin:0;">Delete Workspace Account</p>
+            <p style="font-size:12px; color:#6b7280; margin:2px 0 0;">Permanently remove all posts, accounts, and analytics data.</p>
+          </div>
+          <button style="padding:8px 16px; border:1px solid #f87171; background:#ffffff; color:#dc2626; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer;" onclick="confirm('Are you sure you want to delete your account?');">Delete Account</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function switchSettingsTab(tab) {
+        document.getElementById('tabBtnProfile').classList.remove('active');
+        document.getElementById('tabBtnNotifications').classList.remove('active');
+        document.getElementById('tabBtnDanger').classList.remove('active');
+        document.getElementById('settingsProfileView').style.display = 'none';
+        document.getElementById('settingsNotificationsView').style.display = 'none';
+        document.getElementById('settingsDangerView').style.display = 'none';
+
+        if (tab === 'profile') {
+          document.getElementById('tabBtnProfile').classList.add('active');
+          document.getElementById('settingsProfileView').style.display = 'block';
+        } else if (tab === 'notifications') {
+          document.getElementById('tabBtnNotifications').classList.add('active');
+          document.getElementById('settingsNotificationsView').style.display = 'block';
+        } else if (tab === 'danger') {
+          document.getElementById('tabBtnDanger').classList.add('active');
+          document.getElementById('settingsDangerView').style.display = 'block';
+        }
+      }
+    </script>
+    ` : `
+    <!-- Compose Post Route -->
+    <div class="screen-header">
+      <div class="screen-header-left">
+        <div>
+          <h2 class="screen-title">Create &amp; Distribute Content</h2>
+          <p class="screen-subtitle">Draft your post once. Echo optimizes the caption and formatting for all target platforms.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-panel">
       <div style="margin-bottom:16px;">
         <span style="font-size:12px; font-weight:700; display:block; margin-bottom:8px; color:#6b7280;">SELECT TARGET CHANNELS:</span>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
@@ -2395,105 +3339,6 @@ body {
           <button class="btn-pill-secondary" onclick="alert('Draft saved!'); window.location.href='/dashboard';">Save Draft</button>
           <a href="/dashboard" style="font-size:13px; color:#6b7280; text-decoration:none; margin-left:auto;">Cancel</a>
         </div>
-      </div>
-    </div>
-    ` : activeRoute === 'accounts' ? `
-    <div class="breadcrumb">
-      <a href="/dashboard">← Back to Dashboard</a>
-      <span>/</span>
-      <span>Connected Accounts</span>
-    </div>
-
-    <div class="subroute-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
-        <div>
-          <h2 style="font-size:18px; font-weight:700;">Active OAuth Social Accounts</h2>
-          <p style="color:#6b7280; font-size:13.5px; margin-top:2px;">Connect and authenticate your social platforms.</p>
-        </div>
-        <a href="/compose" class="btn-pill" style="font-size:12px;">+ Compose Post</a>
-      </div>
-
-      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:14px;">
-        <div style="background:#f9fafb; border:1px solid #e5e7eb; border-radius:12px; padding:16px; display:flex; justify-content:space-between; align-items:center;">
-          <div><b>Twitter / X</b><small style="display:block; color:#6b7280;">Connected</small></div>
-          <a href="/compose" style="font-size:11px; font-weight:600; color:#10b981; background:rgba(16,185,129,0.1); padding:3px 8px; border-radius:99px; text-decoration:none;">Post ↗</a>
-        </div>
-        <div style="background:#f9fafb; border:1px solid #e5e7eb; border-radius:12px; padding:16px; display:flex; justify-content:space-between; align-items:center;">
-          <div><b>Instagram</b><small style="display:block; color:#6b7280;">Connected</small></div>
-          <a href="/compose" style="font-size:11px; font-weight:600; color:#10b981; background:rgba(16,185,129,0.1); padding:3px 8px; border-radius:99px; text-decoration:none;">Post ↗</a>
-        </div>
-        <div style="background:#f9fafb; border:1px solid #e5e7eb; border-radius:12px; padding:16px; display:flex; justify-content:space-between; align-items:center;">
-          <div><b>LinkedIn</b><small style="display:block; color:#6b7280;">Connected</small></div>
-          <a href="/compose" style="font-size:11px; font-weight:600; color:#10b981; background:rgba(16,185,129,0.1); padding:3px 8px; border-radius:99px; text-decoration:none;">Post ↗</a>
-        </div>
-        <div style="background:#f9fafb; border:1px solid #e5e7eb; border-radius:12px; padding:16px; display:flex; justify-content:space-between; align-items:center;">
-          <div><b>YouTube</b><small style="display:block; color:#6b7280;">Connected</small></div>
-          <a href="/compose" style="font-size:11px; font-weight:600; color:#10b981; background:rgba(16,185,129,0.1); padding:3px 8px; border-radius:99px; text-decoration:none;">Post ↗</a>
-        </div>
-      </div>
-    </div>
-    ` : activeRoute === 'calendar' ? `
-    <div class="breadcrumb">
-      <a href="/dashboard">← Back to Dashboard</a>
-      <span>/</span>
-      <span>Publishing Calendar</span>
-    </div>
-
-    <div class="subroute-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
-        <div>
-          <h2 style="font-size:18px; font-weight:700;">Scheduled Publishing Queue</h2>
-          <p style="color:#6b7280; font-size:13.5px; margin-top:2px;">View and rearrange scheduled publication slots across all networks.</p>
-        </div>
-        <a href="/compose" class="btn-pill" style="font-size:12px;">+ Schedule New Post</a>
-      </div>
-
-      <div style="display:grid; gap:12px;">
-        <div style="padding:16px; background:#f9fafb; border-radius:12px; border:1px solid #e5e7eb; display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <b>Today, 16:30</b>
-            <p style="margin:4px 0 0; color:#6b7280; font-size:13px;">"Automate your social presence across all platforms with one unified pilot..."</p>
-          </div>
-          <a href="/compose" class="btn-pill-secondary" style="font-size:12px;">Edit in Compose ↗</a>
-        </div>
-      </div>
-    </div>
-    ` : activeRoute === 'auto-reply' ? `
-    <div class="breadcrumb">
-      <a href="/dashboard">← Back to Dashboard</a>
-      <span>/</span>
-      <span>Auto-Reply Engine</span>
-    </div>
-
-    <div class="subroute-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
-        <div>
-          <h2 style="font-size:18px; font-weight:700;">AI Auto-Reply Automation Engine</h2>
-          <p style="color:#6b7280; font-size:13.5px; margin-top:2px;">Automatically respond to post comments and incoming DMs according to your custom guidelines.</p>
-        </div>
-        <button class="btn-pill" onclick="alert('Rule builder opened');">+ New Rule</button>
-      </div>
-
-      <div style="padding:16px; background:#f9fafb; border-radius:12px; border:1px solid #e5e7eb;">
-        <b>Rule 1: Inbound Lead Qualifier</b>
-        <p style="color:#6b7280; margin:6px 0 0; font-size:13px;">Trigger: "how much", "pricing", "link" &bull; Action: Friendly DM with self-serve signup link &bull; Status: <span style="color:#10b981; font-weight:600;">Active</span></p>
-      </div>
-    </div>
-    ` : `
-    <div class="breadcrumb">
-      <a href="/dashboard">← Back to Dashboard</a>
-      <span>/</span>
-      <span>Settings</span>
-    </div>
-
-    <div class="subroute-box">
-      <h2 style="font-size:18px; font-weight:700; margin-bottom:4px;">Workspace &amp; Organization Settings</h2>
-      <p style="color:#6b7280; font-size:13.5px; margin-bottom:20px;">Configure team seats, branding tone, and notification preferences.</p>
-      <div style="max-width:440px; display:grid; gap:14px;">
-        <label style="font-size:13px; font-weight:600; color:#111827;">Workspace Name:
-          <input type="text" value="Echo Pro Team" style="width:100%; padding:10px 14px; border:1px solid #e5e7eb; border-radius:8px; margin-top:4px; font-family:inherit;">
-        </label>
-        <button class="btn-pill" style="align-self:flex-start; margin-top:8px;" onclick="alert('Settings saved!');">Save Settings</button>
       </div>
     </div>
     `}

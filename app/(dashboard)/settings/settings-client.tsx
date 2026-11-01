@@ -478,51 +478,17 @@ export function SettingsClient({ profile, settings: initialSettings }: SettingsC
   return (
     <div className="max-w-3xl mx-auto space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-8">
 
-      {/* Breadcrumb & Navigation */}
-      <div className="flex items-center justify-between text-xs font-semibold text-zinc-500">
-        <div className="flex items-center gap-2">
-          <Link href="/dashboard" className="hover:text-zinc-900 flex items-center gap-1 transition-colors">
-            <ArrowLeft className="h-3 w-3" />
-            <span>Dashboard</span>
-          </Link>
-          <span>/</span>
-          <Link href="/accounts" className="hover:text-zinc-900 transition-colors">
-            Connected Accounts
-          </Link>
-          <span>/</span>
-          <Link href="/auto-reply" className="hover:text-zinc-900 transition-colors">
-            Auto-Reply
-          </Link>
-        </div>
-      </div>
-
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 className="text-3xl font-extrabold tracking-tight text-zinc-900 flex items-center gap-2">
-            <Settings className="h-8 w-8 text-violet-500" />
-            Settings
-          </h2>
-          <p className="text-zinc-500 mt-1 text-sm">
-            Manage your profile, notifications, and account preferences.
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <Link
-            href="/accounts"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-zinc-700 bg-white border border-zinc-200 rounded-lg hover:bg-zinc-50 transition-colors"
-          >
-            <Users className="h-3.5 w-3.5 text-pink-600" />
-            Accounts
-          </Link>
-          <Link
-            href="/auto-reply"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-zinc-700 bg-white border border-zinc-200 rounded-lg hover:bg-zinc-50 transition-colors"
-          >
-            <MessageSquareReply className="h-3.5 w-3.5 text-emerald-600" />
-            Auto-Reply
-          </Link>
-        </div>
+      <div>
+        <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 flex items-center gap-2.5">
+          <div className="h-8 w-8 rounded-lg border border-purple-200 bg-purple-50 flex items-center justify-center shrink-0">
+            <Settings className="h-5 w-5 text-purple-600" />
+          </div>
+          Settings
+        </h2>
+        <p className="text-zinc-500 mt-1 text-sm">
+          Manage your profile, notifications, and account preferences.
+        </p>
       </div>
 
       {/* Tab bar */}
