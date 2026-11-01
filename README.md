@@ -1,36 +1,133 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Echo – AI-Powered Social Media Autopilot
 
-## Getting Started
+> **Echo** is a next-generation social media management and automation platform designed for modern creators, agencies, and marketing teams. Draft once, optimize with AI, and effortlessly schedule or distribute across all major social networks from a single unified pilot.
 
-First, run the development server:
+---
 
+## 🌟 Key Features
+
+### 🚀 Unified Multi-Platform Publishing
+- Compose and distribute posts simultaneously across **Twitter / X**, **Instagram**, **LinkedIn**, **Threads**, **YouTube**, **TikTok**, and **Pinterest**.
+- AI-tailored formatting, character count limits, and platform-specific media optimization.
+
+### 📅 Smart Visual Calendar
+- Interactive content queue with calendar views (weekly & monthly).
+- Automatic timing recommendations to publish at peak engagement slots.
+- Real-time status indicators: Draft, Scheduled, Published, and Failed.
+
+### 🤖 Intelligent Auto-Reply Engine
+- Automated inbound lead capture and audience engagement.
+- Trigger-based rules for comments and incoming direct messages.
+- AI-generated responses aligned with your brand voice.
+
+### 📊 Real-Time Analytics & Platform Insights
+- Unified dashboard tracking reach, engagement, published volume, and platform activity over the last 30 days.
+- Visual comparative charts and failure diagnostic logs.
+
+### 🔐 Multi-Account OAuth & Team Workspaces
+- Seamless single-click OAuth2 platform connection.
+- Team member permissions and workspace brand settings.
+- Clerk-powered authentication with fast redirect flow.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Framework**: [Next.js 15 (App Router)](https://nextjs.org/)
+- **UI Library**: [React 19](https://react.dev/), [Tailwind CSS v4](https://tailwindcss.com/), [Lucide Icons](https://lucide.dev/)
+- **Database & ORM**: [Neon Serverless PostgreSQL](https://neon.tech/) & [Drizzle ORM](https://orm.drizzle.team/)
+- **Authentication**: [Clerk](https://clerk.com/)
+- **Background Jobs**: [Inngest](https://www.inngest.com/)
+- **AI Engine**: [Google Gemini AI](https://deepmind.google/technologies/gemini/)
+- **Media Hosting**: [ImageKit](https://imagekit.io/)
+- **Charts**: [Recharts](https://recharts.org/)
+
+---
+
+## 🚀 Getting Started
+
+### 1. Clone the repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/nduchecp/echo.git
+cd echo
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Install dependencies
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Environment Setup
+Create a `.env.local` file in the root directory and configure the required environment keys:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+# Clerk Authentication
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_...
+CLERK_SECRET_KEY=sk_test_...
+NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
+NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up
+NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL=/dashboard
+NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL=/dashboard
 
-## Learn More
+# Neon PostgreSQL Database
+DATABASE_URL=postgresql://...
 
-To learn more about Next.js, take a look at the following resources:
+# Google Gemini API
+GEMINI_API_KEY=...
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Inngest
+INNGEST_EVENT_KEY=...
+INNGEST_SIGNING_KEY=...
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# ImageKit
+IMAGEKIT_PUBLIC_KEY=...
+IMAGEKIT_PRIVATE_KEY=...
+IMAGEKIT_URL_ENDPOINT=https://ik.imagekit.io/...
+```
 
-## Deploy on Vercel
+### 4. Database Setup
+Push database migrations:
+```bash
+npx drizzle-kit push
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 5. Run Development Server
+```bash
+npm run dev
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open [http://localhost:3000](http://localhost:3000) with your browser to experience **Echo**.
+
+---
+
+## 📁 Project Structure
+
+```
+├── app/
+│   ├── (auth)/             # Authentication pages (Sign In & Sign Up)
+│   ├── (dashboard)/        # Authenticated app workspace
+│   │   ├── accounts/       # Connected social channels
+│   │   ├── auto-reply/     # AI auto-reply rules engine
+│   │   ├── calendar/       # Visual content calendar & scheduling
+│   │   ├── compose/        # Multi-channel post composer
+│   │   ├── dashboard/      # Overview metrics & activity
+│   │   └── settings/       # Workspace & organization preferences
+│   ├── components/         # Landing page modular components
+│   ├── globals.css         # Global design tokens & styling
+│   └── page.tsx            # High-conversion landing page
+├── components/
+│   ├── layout/             # Sidebar, Topbar, and Dashboard Shell
+│   └── ui/                 # Reusable UI component library
+├── lib/
+│   ├── db/                 # Drizzle ORM schema & database connection
+│   ├── gemini/             # Google Gemini AI helpers
+│   ├── inngest/            # Background scheduled jobs & handlers
+│   └── social/             # Social platform configurations & APIs
+└── preview-server.mjs      # Fast standalone live preview server
+```
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.

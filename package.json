@@ -1,6 +1,7 @@
 {
-  "name": "Social-Flow AI",
+  "name": "echo",
   "version": "0.1.0",
+  "description": "Echo – AI-powered social media autopilot, cross-platform publishing, intelligent auto-replies, and unified analytics.",
   "private": true,
   "scripts": {
     "dev": "next dev",
