@@ -46,7 +46,6 @@
 - **Framework**: [Next.js 15 (App Router)](https://nextjs.org/)
 - **UI Library**: [React 19](https://react.dev/), [Tailwind CSS v4](https://tailwindcss.com/), [Lucide Icons](https://lucide.dev/)
 - **Database & ORM**: [Neon Serverless PostgreSQL](https://neon.tech/) & [Drizzle ORM](https://orm.drizzle.team/)
-- **Authentication**: [Clerk](https://clerk.com/)
 - **Background Jobs**: [Inngest](https://www.inngest.com/)
 - **AI Engine**: [Google Gemini AI](https://deepmind.google/technologies/gemini/)
 - **Media Hosting**: [ImageKit](https://imagekit.io/)
