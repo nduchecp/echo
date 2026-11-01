@@ -4,6 +4,21 @@
 
 ---
 
+## 📸 Screenshots & Showcase
+
+### 🏠 Landing Page
+![Echo Landing Page](docs/screenshots/landing.png)
+
+### 📊 Dashboard
+![Echo Dashboard](docs/screenshots/dashboard.png)
+
+### 🔐 Authentication Flow
+| Sign In | Create Account |
+| :---: | :---: |
+| ![Sign In to Echo](docs/screenshots/signin.png) | ![Sign Up for Echo](docs/screenshots/signup.png) |
+
+---
+
 ## 🌟 Key Features
 
 ### 🚀 Unified Multi-Platform Publishing
@@ -23,11 +38,6 @@
 ### 📊 Real-Time Analytics & Platform Insights
 - Unified dashboard tracking reach, engagement, published volume, and platform activity over the last 30 days.
 - Visual comparative charts and failure diagnostic logs.
-
-### 🔐 Multi-Account OAuth & Team Workspaces
-- Seamless single-click OAuth2 platform connection.
-- Team member permissions and workspace brand settings.
-- Clerk-powered authentication with fast redirect flow.
 
 ---
 
@@ -118,6 +128,8 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to experie
 ├── components/
 │   ├── layout/             # Sidebar, Topbar, and Dashboard Shell
 │   └── ui/                 # Reusable UI component library
+├── docs/
+│   └── screenshots/        # Project UI showcase images
 ├── lib/
 │   ├── db/                 # Drizzle ORM schema & database connection
 │   ├── gemini/             # Google Gemini AI helpers
